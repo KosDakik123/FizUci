@@ -150,6 +150,7 @@ function navHTML(base = '') {
             <li><a class="nav-link" href="${base}formule.html" data-page="formule.html">🧮 Formule</a></li>
             <li><a class="nav-link" href="${base}kviz.html" data-page="kviz.html">❓ Kviz</a></li>
             <li><a class="nav-link" href="${base}minimum.html" data-page="minimum.html">✅ Min. za 3</a></li>
+            <li><a class="nav-link" href="${base}matura.html" data-page="matura.html">🗂️ Matura PDF</a></li>
             <li><a class="nav-link" href="${base}napredak.html" data-page="napredak.html">📊 Napredak</a></li>
           </ul>
         </div>

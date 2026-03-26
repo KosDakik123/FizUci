@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matura PDF – FizUči</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>MathJax={tex:{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]'],['$$','$$']]}};</script>
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+  <main id="main">
+    <div class="page-header" style="background:linear-gradient(135deg,#2563eb,#7c3aed);">
+      <div class="container">
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="index.html">Početna</a></li><li>Matura PDF</li></ol></nav>
+        <h1>📄 Matura (ispitne knjižice + ključ)</h1>
+        <p>Pregled skeniranih ispita i ključeva iz tvoje mape.</p>
+      </div>
+    </div>
+
+    <div class="container py-10">
+      <div class="card mb-6">
+        <div class="card-body">
+          <div style="font-weight:800;margin-bottom:.35rem;">Kako koristiti</div>
+          <div class="text-muted fs-sm" style="line-height:1.6;">
+            <div>1) Otvori odgovarajuću ispitnu knjižicu (IK-1 i IK-2).</div>
+            <div>2) Zatim otvori “ključ za odgovore”.</div>
+            <div>3) Za testnu maturu koristi opciju u <a href="kviz.html">kvizu</a> (random, 24 zatvorena zadatka prema katalogu).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-8">
+        <h2 class="mb-3">Katalog</h2>
+        <details open>
+          <summary style="cursor:pointer; font-weight:800; margin-bottom:.5rem;">📚 Ispitni katalog (2024./2025.)</summary>
+          <iframe class="pdf-frame" src="pdfs/katalog.pdf" title="Ispitni katalog" style="width:100%;height:720px;border:1px solid var(--border);border-radius:var(--radius);"></iframe>
+        </details>
+      </div>
+
+      <h2 class="mb-3">Ispitne knjižice</h2>
+      <div class="grid grid-2" style="gap:1rem;">
+        <div class="card">
+          <div class="card-body">
+            <div class="fw-bold mb-2">IK-1 D-S049</div>
+            <iframe class="pdf-frame" src="pdfs/matura/FIZ_IK1_D-S049.pdf" title="IK-1 D-S049" style="width:100%;height:520px;border:1px solid var(--border);border-radius:var(--radius);"></iframe>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <div class="fw-bold mb-2">IK-2 D-S049</div>
+            <iframe class="pdf-frame" src="pdfs/matura/FIZ_IK2_D-S049.pdf" title="IK-2 D-S049" style="width:100%;height:520px;border:1px solid var(--border);border-radius:var(--radius);"></iframe>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <div class="fw-bold mb-2">IK-1 D-S056</div>
+            <iframe class="pdf-frame" src="pdfs/matura/FIZ_IK1_D-S056.pdf" title="IK-1 D-S056" style="width:100%;height:520px;border:1px solid var(--border);border-radius:var(--radius);"></iframe>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <div class="fw-bold mb-2">IK-2 D-S056</div>
+            <iframe class="pdf-frame" src="pdfs/matura/FIZ_IK2_D-S056.pdf" title="IK-2 D-S056" style="width:100%;height:520px;border:1px solid var(--border);border-radius:var(--radius);"></iframe>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <div class="fw-bold mb-2">IK-1 D-S047</div>
+            <iframe class="pdf-frame" src="pdfs/matura/FIZ_IK1_D-S047.pdf" title="IK-1 D-S047" style="width:100%;height:520px;border:1px solid var(--border);border-radius:var(--radius);"></iframe>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <div class="fw-bold mb-2">IK-2 D-S047</div>
+            <iframe class="pdf-frame" src="pdfs/matura/FIZ_IK2_D-S047.pdf" title="IK-2 D-S047" style="width:100%;height:520px;border:1px solid var(--border);border-radius:var(--radius);"></iframe>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <div class="fw-bold mb-2">IK-1 D-S041</div>
+            <iframe class="pdf-frame" src="pdfs/matura/FIZ_IK1_D-S041.pdf" title="IK-1 D-S041" style="width:100%;height:520px;border:1px solid var(--border);border-radius:var(--radius);"></iframe>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <div class="fw-bold mb-2">IK-2 D-S041</div>
+            <iframe class="pdf-frame" src="pdfs/matura/FIZ_IK2_D-S041.pdf" title="IK-2 D-S041" style="width:100%;height:520px;border:1px solid var(--border);border-radius:var(--radius);"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10">
+        <h2 class="mb-3">Ključ za odgovore</h2>
+        <div class="grid grid-3" style="gap:1rem;">
+          <div class="card">
+            <div class="card-body">
+              <div class="fw-bold mb-2">Ključ (FIZ ključ za odgovore)</div>
+              <iframe class="pdf-frame" src="pdfs/matura/key_FIZ_kljuc_odgovore.pdf" title="Ključ (FIZ)" style="width:100%;height:520px;border:1px solid var(--border);border-radius:var(--radius);"></iframe>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <div class="fw-bold mb-2">Ključ (FIZ Kljuc za odgovore)</div>
+              <iframe class="pdf-frame" src="pdfs/matura/key_FIZ_Kljuc_odgovore.pdf" title="Ključ (Kljuc)" style="width:100%;height:520px;border:1px solid var(--border);border-radius:var(--radius);"></iframe>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <div class="fw-bold mb-2">Nadopuna ključa</div>
+              <iframe class="pdf-frame" src="pdfs/matura/key_addendum_nadopuna_ocjenjivanja.pdf" title="Nadopuna ključa" style="width:100%;height:520px;border:1px solid var(--border);border-radius:var(--radius);"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('nav-placeholder').innerHTML = navHTML();
+    document.getElementById('footer-placeholder').innerHTML = footerHTML();
+  </script>
+</body>
+</html>
+

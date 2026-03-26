@@ -105,6 +105,23 @@
             </div>
             <div class="card-body">
 
+              <!-- Quiz Mode -->
+              <div class="form-group">
+                <div class="form-label">🧪 Način</div>
+                <div class="option-grid option-grid-2">
+                  <input type="radio" name="mode" id="mode_standard" value="standard" class="setup-radio" checked
+                    onchange="toggleMode();updateAvailableCount()">
+                  <label for="mode_standard" class="setup-label">🎯 Standardni kviz</label>
+
+                  <input type="radio" name="mode" id="mode_testna_matura" value="testna_matura" class="setup-radio"
+                    onchange="toggleMode();updateAvailableCount()">
+                  <label for="mode_testna_matura" class="setup-label" style="border-color:var(--success);background:rgba(34,197,94,.08);color:var(--success);font-weight:800;">
+                    🎓 Testna matura (random)
+                  </label>
+                </div>
+              </div>
+
+              <div id="standardControls">
               <!-- Chapter -->
               <div class="form-group">
                 <div class="form-label">📚 Poglavlje</div>
@@ -147,6 +164,7 @@
                 </div>
               </div>
 
+              </div>
               <button class="btn btn-primary btn-lg btn-block mt-4" id="startBtn" onclick="startQuiz()">
                 ▶️ Pokreni kviz
               </button>
@@ -343,6 +361,17 @@
     let timerSeconds = 0;
     let selectedAnswer = null;
 
+    function getMode() {
+      return document.querySelector('input[name="mode"]:checked')?.value || 'standard';
+    }
+
+    function toggleMode() {
+      const isTestna = getMode() === 'testna_matura';
+      const standardControls = document.getElementById('standardControls');
+      if (!standardControls) return;
+      standardControls.style.display = isTestna ? 'none' : 'block';
+    }
+
     /* ===== INIT ===== */
     async function init() {
       const data = await loadData();
@@ -358,6 +387,15 @@
         const radio = document.querySelector(`input[name="chapter"][value="${ch}"]`);
         if (radio) radio.checked = true;
       }
+
+      const mode = params.get('mode');
+      if (mode) {
+        const radio = document.querySelector(`input[name="mode"][value="${mode}"]`);
+        if (radio) radio.checked = true;
+      }
+
+      toggleMode();
+      updateAvailableCount();
     }
 
     function buildChapterOptions() {
@@ -378,6 +416,22 @@
     }
 
     function updateAvailableCount() {
+      const mode = getMode();
+      if (mode === 'testna_matura') {
+        const requirements = getTestnaMaturaRequirements();
+        const missing = [];
+        for (const r of requirements) {
+          const available = allQuestions
+            .filter(q => q.type === 'visestruki_izbor')
+            .filter(q => r.chapterIds.includes(q.chapter_id)).length;
+          if (available < r.count) missing.push(`${r.label}: ${available}/${r.count}`);
+        }
+        document.getElementById('availableCount').textContent = missing.length === 0
+          ? 'Testna matura: 24 zadatka (random)'
+          : `Nedostaje pitanja za testnu maturu: ${missing.join(', ')}`;
+        return;
+      }
+
       const ch = document.querySelector('input[name="chapter"]:checked')?.value || 'sve';
       const diff = document.querySelector('input[name="diff"]:checked')?.value || 'sve';
       const filtered = allQuestions
@@ -389,6 +443,8 @@
 
     /* ===== START QUIZ ===== */
     function startQuiz() {
+      if (getMode() === 'testna_matura') return startTestnaMatura();
+
       const ch = document.querySelector('input[name="chapter"]:checked')?.value || 'sve';
       const diff = document.querySelector('input[name="diff"]:checked')?.value || 'sve';
       const count = parseInt(document.getElementById('countSlider').value);
@@ -406,6 +462,46 @@
       // Shuffle
       filtered = filtered.sort(() => Math.random() - .5);
       const selected = filtered.slice(0, Math.min(count, filtered.length));
+
+      quiz = { questions: selected, index: 0, score: 0, answers: [] };
+      showView('viewQuestion');
+      document.getElementById('quizHeader').style.display = 'block';
+      startTimer();
+      renderQuestion();
+    }
+
+    function getTestnaMaturaRequirements() {
+      // Struktura prave mature iz kataloga (zatvoreni dio):
+      // MEHANIKA 5, TERMOdinamika 4, ELEKTROMAGNETIZAM 5, TITRANJE/VALOVI/OPTIKA 5, MODERNA 5.
+      return [
+        { label: 'Mehanika', count: 5, chapterIds: ['mehanika', 'hidromehanika'] },
+        { label: 'Termodinamika', count: 4, chapterIds: ['termodinamika'] },
+        { label: 'Elektromagnetizam', count: 5, chapterIds: ['elektricitet_magnetizam'] },
+        { label: 'Titranje/Valovi/Optika', count: 5, chapterIds: ['titranje_valovi', 'optika'] },
+        { label: 'Moderna fizika', count: 5, chapterIds: ['moderna_fizika'] }
+      ];
+    }
+
+    function startTestnaMatura() {
+      const requirements = getTestnaMaturaRequirements();
+      let selected = [];
+
+      for (const r of requirements) {
+        let filtered = allQuestions
+          .filter(q => q.type === 'visestruki_izbor')
+          .filter(q => r.chapterIds.includes(q.chapter_id));
+
+        if (filtered.length < r.count) {
+          alert(`Nema dovoljno pitanja za: ${r.label}. Potrebno: ${r.count}, dostupno: ${filtered.length}`);
+          return;
+        }
+
+        filtered = filtered.sort(() => Math.random() - .5);
+        selected.push(...filtered.slice(0, r.count));
+      }
+
+      // Shuffle ukupnog ispita
+      selected = selected.sort(() => Math.random() - .5);
 
       quiz = { questions: selected, index: 0, score: 0, answers: [] };
       showView('viewQuestion');
@@ -710,6 +806,8 @@
       document.onkeydown = null;
       clearInterval(timerInterval);
       quiz = { questions: [], index: 0, score: 0, answers: [] };
+      toggleMode();
+      updateAvailableCount();
     }
 
     /* ===== UTILITIES ===== */
