@@ -1,0 +1,342 @@
+[
+  {
+    "id": "mehanika",
+    "naziv": "Mehanika",
+    "ikona": "bi-arrow-up-right-circle",
+    "boja": "primary",
+    "opis": "Kinematika, dinamika, gibanje, sila, energija, momentum i gravitacija.",
+    "teorija": [
+      {
+        "naslov": "Kinematika – Opis gibanja",
+        "tekst": "Kinematika opisuje gibanje tijela bez razmatranja uzroka gibanja. Osnovna veličina je položaj koji se mijenja s vremenom. Brzina je mjera promjene položaja u vremenu, a ubrzanje mjera promjene brzine. Za jednoliko ubrzano gibanje vrijede jednadžbe: v = v₀ + at, s = v₀t + ½at², v² = v₀² + 2as. Slobodan pad je poseban slučaj gdje je a = g = 9,81 m/s²."
+      },
+      {
+        "naslov": "Newtonovi zakoni",
+        "tekst": "Prvi Newtonov zakon (zakon inercije): Tijelo ostaje u mirovanju ili jednolikim pravocrtnim gibanju dok na njega ne djeluje rezultantna sila. Drugi Newtonov zakon: Rezultantna sila jednaka je umnošku mase i ubrzanja: F = ma. Treći Newtonov zakon: Na svaku akciju postoji jednaka i suprotna reakcija. Sile uvijek djeluju u parovima na različita tijela."
+      },
+      {
+        "naslov": "Sile u prirodi",
+        "tekst": "Gravitacijska sila: F = mg (blizina Zemlje) ili F = G·m₁m₂/r² (opći slučaj). Sila trenja: F_t = μN, gdje je μ koeficijent trenja, a N normalna sila. Centripetalna sila za kružno gibanje: F_c = mv²/r = mω²r. Sila opruge (Hookeov zakon): F = kx, gdje je k konstanta opruge a x istezanje."
+      },
+      {
+        "naslov": "Rad, energija i snaga",
+        "tekst": "Rad sile: W = F·s·cosα. Kinetička energija: E_k = ½mv². Potencijalna energija u gravitacijskom polju: E_p = mgh. Zakon očuvanja energije: ukupna mehanička energija sustava je stalna kada nema disipativnih sila. Snaga: P = W/t = F·v. Korisnost: η = P_korisna/P_ukupna."
+      },
+      {
+        "naslov": "Momentum i sudari",
+        "tekst": "Momentum (količina gibanja): p = mv. Zakon očuvanja momenta: u izoliranom sustavu ukupni momentum je konstantan. Impuls sile: J = F·Δt = Δp. Elastični sudar: očuvani su i momentum i kinetička energija. Neelastični sudar: očuvan je samo momentum. Savršeno neelastični sudar: tijela se spajaju i gibaju zajedno."
+      },
+      {
+        "naslov": "Kružno gibanje i kutne veličine",
+        "tekst": "Kutna brzina: ω = Δφ/Δt. Kutno ubrzanje: α = Δω/Δt. Veza s linearnim veličinama: v = ωr, a = αr. Centripetalno ubrzanje: a_c = v²/r = ω²r. Period i frekvencija: T = 2π/ω, f = 1/T. Gravitacijsko ubrzanje na površini Zemlje: g = GM/R²."
+      }
+    ],
+    "kljucni_pojmovi": [
+      "Kinematika", "Dinamika", "Ubrzanje", "Brzina", "Sila", "Masa", "Težina",
+      "Rad", "Energija", "Snaga", "Momentum", "Impuls", "Trenje", "Centripetalna sila",
+      "Gravitacija", "Kružno gibanje", "Elastičnost", "Inercija"
+    ],
+    "savjeti_za_prolaz": [
+      "Naučite sve tri Newtonove zakone i znati ih primijeniti",
+      "Obavezno znati jednadžbe kinematike za jednoliko ubrzano gibanje",
+      "Vježbajte crtanje dijagrama sila (FBD - free body diagram)",
+      "Zakon očuvanja energije je najvažniji koncept – koristite ga što više možete",
+      "Razumijte razliku između mase i težine",
+      "Za prolaz je dovoljno znati: F=ma, W=Fs, Ek=½mv², Ep=mgh"
+    ],
+    "najcesce_greske": [
+      "Brkanje mase (kg) i težine (N)",
+      "Zaboravljanje kosusa kuta pri računanju rada: W = F·s·cosα",
+      "Miješanje brzine i ubrzanja",
+      "Pogrešno primjenjivanje zakona očuvanja energije kada postoji trenje",
+      "Zabuna između centripetalne i centrifugalne sile"
+    ]
+  },
+  {
+    "id": "hidromehanika",
+    "naziv": "Hidromehanika",
+    "ikona": "bi-droplet",
+    "boja": "info",
+    "opis": "Statika i dinamika fluida, tlak, uzgon, Bernoullijev teorem.",
+    "teorija": [
+      {
+        "naslov": "Tlak i gustoća",
+        "tekst": "Tlak je sila po jedinici površine: p = F/A. Mjerna jedinica je pascal (Pa = N/m²). Atmosferski tlak iznosi p₀ = 101 325 Pa ≈ 10⁵ Pa. Gustoća je masa po jedinici volumena: ρ = m/V. Za vodu ρ_voda = 1000 kg/m³. Hidrostatički tlak na dubini h: p = p₀ + ρgh."
+      },
+      {
+        "naslov": "Pascalov zakon i hidraulika",
+        "tekst": "Pascalov zakon: Tlak primijenjen na zatvoreni fluid prenosi se jednako u svim smjerovima. Hidraulički stroj koristi ovaj princip: F₁/A₁ = F₂/A₂. Hidraulička preša može umnožiti silu, ali ne i rad – energija se čuva."
+      },
+      {
+        "naslov": "Arhimedov zakon i uzgon",
+        "tekst": "Arhimedov zakon: Tijelo uronjeno u fluid iskusi uzgonsku silu jednaku težini istisnute tekućine. F_u = ρ_tekućine · V_uronjenog · g. Tijelo pliva ako je gustoća tijela manja od gustoće tekućine (ρ_tijela < ρ_tekućine). Tijelo tone ako je ρ_tijela > ρ_tekućine."
+      },
+      {
+        "naslov": "Bernoullijev teorem",
+        "tekst": "Za idealni fluid u stacionarnom toku: p + ½ρv² + ρgh = konst. Ova jednadžba pokazuje da gdje je brzina veća, tlak je manji (i obrnuto). Primjene: avionsko krilo, venturimetar, Pitotova cijev. Jednadžba kontinuiteta (nerastezljivi fluid): A₁v₁ = A₂v₂."
+      }
+    ],
+    "kljucni_pojmovi": [
+      "Tlak", "Gustoća", "Uzgon", "Hidrostatički tlak", "Pascalov zakon",
+      "Arhimedov zakon", "Bernoullijev teorem", "Viskoznost", "Laminarno strujanje",
+      "Turbulentno strujanje", "Jednadžba kontinuiteta"
+    ],
+    "savjeti_za_prolaz": [
+      "Zapamtite: p = F/A i p = ρgh",
+      "Arhimedov zakon: uzgon = težina istisnute tekućine",
+      "Uvjet plutanja: ρ_tijela = ρ_tekućine × udio uranjanja",
+      "Bernoullijev teorem: brže strujanje = manji tlak",
+      "Jednadžba kontinuiteta: A₁v₁ = A₂v₂"
+    ],
+    "najcesce_greske": [
+      "Zaboravljanje da uzgon ovisi o volumenu uronjenog dijela, ne ukupnom volumenu",
+      "Pogrešno primjenjivanje Pascalovog zakona na otvorene sustave",
+      "Brkanje relativnog tlaka i apsolutnog tlaka",
+      "Zanemarivanje atmosferskog tlaka u zadacima"
+    ]
+  },
+  {
+    "id": "termodinamika",
+    "naziv": "Termodinamika",
+    "ikona": "bi-thermometer-half",
+    "boja": "danger",
+    "opis": "Temperatura, toplina, plinovi, zakoni termodinamike i promjena stanja.",
+    "teorija": [
+      {
+        "naslov": "Temperatura i toplina",
+        "tekst": "Temperatura mjeri prosječnu kinetičku energiju molekula. Pretvorba: T(K) = T(°C) + 273,15. Toplina je energija koja se prenosi zbog razlike temperatura. Specifični toplinski kapacitet c: Q = mcΔT. Toplinsko širenje: ΔL = L₀αΔT (linearno), ΔV = V₀γΔT (volumno)."
+      },
+      {
+        "naslov": "Idealni plin i jednadžba stanja",
+        "tekst": "Jednadžba stanja idealnog plina: pV = nRT, gdje je R = 8,314 J/(mol·K) opća plinska konstanta, n broj molova. Alternativno: pV = NkT, gdje je k = 1,38×10⁻²³ J/K Boltzmannova konstanta, N broj molekula. Posebni slučajevi: izobarni (p = konst), izotermni (T = konst), izohodni (V = konst) i adijabatski (Q = 0) procesi."
+      },
+      {
+        "naslov": "Plinski zakoni",
+        "tekst": "Boylesov zakon (izotermni): p₁V₁ = p₂V₂. Gay-Lussacov zakon (izobarni): V₁/T₁ = V₂/T₂. Charlesov zakon (izohorni): p₁/T₁ = p₂/T₂. Kombinirani plinski zakon: p₁V₁/T₁ = p₂V₂/T₂. Važno: temperatura mora biti u kelvinima!"
+      },
+      {
+        "naslov": "Zakoni termodinamike",
+        "tekst": "Nulti zakon: Ako su dva tijela u toplinskoj ravnoteži s trećim, u ravnoteži su i međusobno. Prvi zakon (očuvanje energije): ΔU = Q - W, gdje je ΔU promjena unutarnje energije, Q primljena toplina, W rad koji plin obavlja. Drugi zakon: Toplina spontano teče od toplijeg prema hladnijem. Entropija izoliranog sustava nikad ne opada."
+      },
+      {
+        "naslov": "Toplinsko stroj i učinkovitost",
+        "tekst": "Korisnost toplinskog stroja: η = W/Q₁ = (Q₁ - Q₂)/Q₁ = 1 - Q₂/Q₁. Carnotova učinkovitost (maksimalna): η_max = 1 - T₂/T₁. Rashladni uređaj: COP = Q₂/W. Toplinska pumpa: COP = Q₁/W."
+      },
+      {
+        "naslov": "Promjene stanja tvari",
+        "tekst": "Taljenje/skrućivanje: Q = mL_t, gdje je L_t specifična toplina taljenja. Isparavanje/kondenzacija: Q = mL_i, gdje je L_i specifična toplina isparavanja. Za vodu: L_t = 334 kJ/kg, L_i = 2260 kJ/kg. Tijekom promjene stanja temperatura ostaje konstantna!"
+      }
+    ],
+    "kljucni_pojmovi": [
+      "Temperatura", "Toplina", "Unutarnja energija", "Specifični toplinski kapacitet",
+      "Idealni plin", "Boylesov zakon", "Gay-Lussacov zakon", "Entropija",
+      "Termodinamički procesi", "Toplinski stroj", "Carnotov ciklus", "Latentna toplina"
+    ],
+    "savjeti_za_prolaz": [
+      "Uvijek pretvarajte temperaturu u kelvin!",
+      "Naučite kombinirani plinski zakon: p₁V₁/T₁ = p₂V₂/T₂",
+      "Q = mcΔT za promjenu temperature, Q = mL za promjenu stanja",
+      "Prvi zakon termodinamike: ΔU = Q - W",
+      "Korisnost toplinskog stroja uvijek je manja od 1 (100%)"
+    ],
+    "najcesce_greske": [
+      "Korištenje Celzijusa umjesto Kelvina u plinskim zakonima",
+      "Zaboravljanje da se temperatura ne mijenja za vrijeme promjene stanja",
+      "Pogrešan predznak pri primjeni prvog zakona termodinamike",
+      "Brkanje topline i temperature"
+    ]
+  },
+  {
+    "id": "elektricitet_magnetizam",
+    "naziv": "Elektricitet i Magnetizam",
+    "ikona": "bi-lightning-charge",
+    "boja": "warning",
+    "opis": "Elektrostatika, električna struja, magnetsko polje i elektromagnetska indukcija.",
+    "teorija": [
+      {
+        "naslov": "Elektrostatika i Coulombov zakon",
+        "tekst": "Električni naboj je temeljna fizikalna veličina, mjeri se u coulombima (C). Naboj elektrona: e = 1,6×10⁻¹⁹ C. Coulombov zakon: F = k·q₁q₂/r², gdje je k = 9×10⁹ N·m²/C² Coulombova konstanta. Električno polje: E = F/q = k·Q/r². Potencijal: V = k·Q/r. Veza: E = -ΔV/Δx."
+      },
+      {
+        "naslov": "Električna struja i otpor",
+        "tekst": "Električna struja: I = ΔQ/Δt, mjeri se u amperima (A). Ohmov zakon: U = IR, gdje je R otpor u omima (Ω). Otpor žice: R = ρL/A, gdje je ρ specifični otpor, L duljina, A poprečni presjek. Serijski spoj otpora: R_uk = R₁ + R₂ + ... Paralelni spoj: 1/R_uk = 1/R₁ + 1/R₂ + ..."
+      },
+      {
+        "naslov": "Električna snaga i rad",
+        "tekst": "Električna snaga: P = UI = I²R = U²/R. Električna energija (rad): W = UIt = Pt. Jouleov zakon zagrijavanja: Q = I²Rt. Elektromotorna sila: ε = U + Ir, gdje je r unutarnji otpor izvora. Napon sponki: U = ε - Ir (pri punjenju: U = ε + Ir)."
+      },
+      {
+        "naslov": "Kondenzatori",
+        "tekst": "Kapacitet kondenzatora: C = Q/U, mjerna jedinica farad (F). Pločasti kondenzator: C = ε₀εr·A/d. Energija pohranjena u kondenzatoru: W = ½CV² = Q²/(2C) = ½QU. Serijski spoj kondenzatora: 1/C_uk = 1/C₁ + 1/C₂. Paralelni spoj: C_uk = C₁ + C₂ + ..."
+      },
+      {
+        "naslov": "Magnetsko polje",
+        "tekst": "Magnetska indukcija B mjeri se u teslama (T). Sila na naboj u magnetskom polju: F = qvB·sinα (Lorentzova sila). Sila na vodič s strujom: F = BIL·sinα. Magnetsko polje ravnog vodiča: B = μ₀I/(2πr). Magnetsko polje zavojnice: B = μ₀nI. Tok magnetskog polja: Φ = B·A·cosα."
+      },
+      {
+        "naslov": "Elektromagnetska indukcija",
+        "tekst": "Faradayev zakon: EMF = -ΔΦ/Δt. Lenzovo pravilo: inducirana struja teče u smjeru koji se opire uzroku indukcije. Samoindukcija: EMF = -L·(ΔI/Δt), gdje je L induktivitet u henrijima (H). Energija pohranjena u zavojnici: W = ½LI². Izmjenična struja: u(t) = U₀·sin(ωt), i(t) = I₀·sin(ωt)."
+      }
+    ],
+    "kljucni_pojmovi": [
+      "Električni naboj", "Coulombov zakon", "Električno polje", "Potencijal",
+      "Električna struja", "Ohmov zakon", "Otpor", "Kapacitet", "Kondenzator",
+      "Magnetsko polje", "Lorentzova sila", "Elektromagnetska indukcija",
+      "Faradayev zakon", "Lenzovo pravilo", "Izmjenična struja"
+    ],
+    "savjeti_za_prolaz": [
+      "Ohmov zakon U=IR je temelj – koristite ga na svakom čvoru i grani",
+      "Kirchhoffovi zakoni: suma struja u čvoru = 0, suma napona u petlji = 0",
+      "Razlika kondenzatora u seriji i paraleli (suprotno od otpora!)",
+      "Lorentzova sila: F = qvBsinα – desno pravilo za smjer",
+      "Faradayev zakon: veća promjena toka = veći EMF"
+    ],
+    "najcesce_greske": [
+      "Brkanje serije i paralele za otpore i kondenzatore (pravila su obrnuta!)",
+      "Zaboravljanje unutarnjeg otpora izvora u složenijim strujnim krugovima",
+      "Pogrešna primjena desnog pravila za smjer sile",
+      "Neprepoznavanje Lenzovog pravila (smjer inducirane struje)"
+    ]
+  },
+  {
+    "id": "titranje_valovi",
+    "naziv": "Titranje i Valovi",
+    "ikona": "bi-soundwave",
+    "boja": "success",
+    "opis": "Harmonijsko titranje, valovi, zvuk, stojna valovi i rezonancija.",
+    "teorija": [
+      {
+        "naslov": "Jednostavno harmonijsko titranje (SHO)",
+        "tekst": "Jednadžba gibanja: x(t) = A·cos(ωt + φ). Kružna frekvencija: ω = 2πf = 2π/T. Brzina: v(t) = -Aω·sin(ωt + φ). Ubrzanje: a(t) = -Aω²·cos(ωt + φ) = -ω²x. Period matematičkog njihala: T = 2π√(L/g). Period opruge: T = 2π√(m/k). Energija: E = ½kA² = ½mω²A² = konst."
+      },
+      {
+        "naslov": "Karakteristike valova",
+        "tekst": "Valna duljina λ: razmak između dvaju uzastopnih vrhova. Frekvencija f: broj titraja u sekundi. Brzina vala: v = λf = λ/T. Transverzalni valovi: titranje okomito na smjer širenja (svjetlost, val na žici). Longitudinalni valovi: titranje paralelno sa smjerom širenja (zvuk). Amplitude, faze i superpozicija."
+      },
+      {
+        "naslov": "Zvuk",
+        "tekst": "Zvuk je longitudinalni mehanički val. Brzina zvuka u zraku ≈ 340 m/s (ovisi o temperaturi). Intenzitet zvuka: I = P/A (W/m²). Razina zvuka: L = 10·log(I/I₀) dB, gdje je I₀ = 10⁻¹² W/m² prag čujnosti. Dopplerov efekt: f' = f·(v ± v_promatrač)/(v ∓ v_izvor)."
+      },
+      {
+        "naslov": "Stojna valovi i rezonancija",
+        "tekst": "Stojna valovi nastaju superpozicijom dvaju valova koji se šire u suprotnim smjerovima. Žica učvršćena na oba kraja: λ_n = 2L/n, f_n = nv/(2L). Cijev otvorena na oba kraja: isti uvjeti. Cijev zatvorena na jednom kraju: λ_n = 4L/(2n-1), f_n = (2n-1)v/(4L). Rezonancija nastaje kad frekvencija pobuđivanja odgovara vlastitoj frekvenciji."
+      },
+      {
+        "naslov": "Interferencija i difrakcija",
+        "tekst": "Interferencija je superpozicija valova. Konstruktivna interferencija: razlika puta = nλ. Destruktivna interferencija: razlika puta = (n+½)λ. Difrakcija je savijanje valova oko prepreka. Youngov dvoprorežni pokus: konstruktivni maksimumi na d·sinθ = mλ."
+      }
+    ],
+    "kljucni_pojmovi": [
+      "Amplituda", "Frekvencija", "Period", "Valna duljina", "Brzina vala",
+      "Titranje", "Rezonancija", "Stojna valovi", "Interferencija", "Difrakcija",
+      "Dopplerov efekt", "Zvuk", "Harmonijsko titranje", "Kružna frekvencija"
+    ],
+    "savjeti_za_prolaz": [
+      "Naučite v = λf – osnovna relacija za valove",
+      "Period matematičkog njihala: T = 2π√(L/g) – ne ovisi o masi!",
+      "Razlika između transverzalnih i longitudinalnih valova",
+      "Dopplerov efekt: izvor se približava → veća frekvencija",
+      "Rezonancija: f_pobude = f_vlastita"
+    ],
+    "najcesce_greske": [
+      "Brkanje frekvencije i periode (f = 1/T)",
+      "Zanemarivanje faze u jednadžbama titranja",
+      "Pogrešni uvjeti za stojne valove (otvorena vs zatvorena cijev)",
+      "Pogrešan predznak u Dopplerovom efektu"
+    ]
+  },
+  {
+    "id": "optika",
+    "naziv": "Optika",
+    "ikona": "bi-eye",
+    "boja": "secondary",
+    "opis": "Geometrijska i valna optika, leće, ogledala, lom i total na refleksija.",
+    "teorija": [
+      {
+        "naslov": "Geometrijska optika – osnove",
+        "tekst": "Brzina svjetlosti u vakuumu: c = 3×10⁸ m/s. Indeks loma: n = c/v, gdje je v brzina u mediju. Zakon refleksije: kut upada = kut refleksije. Snellov zakon loma: n₁·sinθ₁ = n₂·sinθ₂. Kritični kut totalne refleksije: sinθ_k = n₂/n₁ (za n₁ > n₂). Totalna unutarnja refleksija se javlja za kutove veće od kritičnog."
+      },
+      {
+        "naslov": "Leće i ogledala",
+        "tekst": "Jednadžba tanje leće: 1/f = 1/d_o + 1/d_i, gdje je f žarišna duljina, d_o udaljenost predmeta, d_i udaljenost slike. Povećanje: m = -d_i/d_o. Pozitivna f → sabirna leća (konveksna), negativna f → raspršna leća (konkavna). Sferno ogledalo: ista jednadžba s f = R/2. Konveksno ogledalo → uvijek uspravna, umanjena, virtualna slika."
+      },
+      {
+        "naslov": "Valna optika – interferencija",
+        "tekst": "Youngov pokus s dva prorezа: konstruktivni maksimumi na položajima y_m = mλL/d. Razlika puta: Δs = d·sinθ. Interferometrija koristi princip interferencije za precizna mjerenja. Koherentni valovi imaju stalnu razliku faze."
+      },
+      {
+        "naslov": "Valna optika – difrakcija",
+        "tekst": "Difrakcija na jednom prorezu: minimumi na a·sinθ = mλ. Difrakcijska rešetka: maksimumi na d·sinθ = mλ, gdje je d razmak između proreза. Rezonantna moć difrakcijske rešetke: R = λ/Δλ = mN. Polarizacija: transverzalni valovi mogu biti polarizirani (Malus: I = I₀·cos²θ)."
+      },
+      {
+        "naslov": "Fotometrija i boja svjetlosti",
+        "tekst": "Vidljivi spektar: 380–780 nm (ljubičasta do crvena). Disperzija: različite valne duljine imaju različite indekse loma → razlaganje bijele svjetlosti. Spektar: kontinuirani (žarko tijelo), emisijski (vrući plin), apsorpcijski. Optička vlakna koriste totalnu unutarnju refleksiju."
+      }
+    ],
+    "kljucni_pojmovi": [
+      "Refleksija", "Refrakcija (lom)", "Indeks loma", "Totalna refleksija", "Kritični kut",
+      "Leća", "Ogledalo", "Žarišna duljina", "Virtualna slika", "Realna slika",
+      "Povećanje", "Interferencija", "Difrakcija", "Polarizacija", "Disperzija"
+    ],
+    "savjeti_za_prolaz": [
+      "Jednadžba leće: 1/f = 1/d_o + 1/d_i – naučiti napamet",
+      "Snellov zakon: n₁sinθ₁ = n₂sinθ₂",
+      "Totalna refleksija: samo kada svjetlost ide iz gušćeg u rjeđi medij",
+      "Sabirna leća ima pozitivnu žarišnu duljinu, raspršna negativnu",
+      "Povećanje m < 0 → obrnuta slika, m > 0 → uspravna slika"
+    ],
+    "najcesce_greske": [
+      "Zamjena udaljenosti predmeta i slike u jednadžbi leće",
+      "Pogrešno tumačenje predznaka pri određivanju vrste slike",
+      "Zaboravljanje uvjeta za totalnu refleksiju (gušći → rjeđi medij)",
+      "Pogrešna primjena Snellovog zakona pri lomnom kutu"
+    ]
+  },
+  {
+    "id": "moderna_fizika",
+    "naziv": "Moderna Fizika",
+    "ikona": "bi-atom",
+    "boja": "dark",
+    "opis": "Teorija relativnosti, kvantna fizika, atomska i nuklearna fizika.",
+    "teorija": [
+      {
+        "naslov": "Specijalna teorija relativnosti",
+        "tekst": "Einsteinovi postulati: (1) Zakoni fizike isti su u svim inercijskim sustavima. (2) Brzina svjetlosti u vakuumu je konstantna za sve promatrače. Dilatacija vremena: Δt = Δt₀/√(1-v²/c²) = γΔt₀. Kontrakcija duljine: L = L₀/γ = L₀√(1-v²/c²). Relativistička masa: m = γm₀. Ekvivalencija mase i energije: E = mc²."
+      },
+      {
+        "naslov": "Fotoelektrični efekt i kvantna fizika",
+        "tekst": "Planckov zakon: E = hf = hc/λ, gdje je h = 6,63×10⁻³⁴ J·s Planckova konstanta. Fotoelektrični efekt: E_k_max = hf - W (izlazni rad W). Komptonov efekt: Δλ = (h/m₀c)(1-cosθ). De Broglieva hipoteza: λ = h/p = h/(mv). Heisenbergov princip neodređenosti: Δx·Δp ≥ ħ/2."
+      },
+      {
+        "naslov": "Bohrův model atoma",
+        "tekst": "Bohrovi postulati za atom vodika: elektroni kruže po dozvoljenim orbitama bez zračenja. Kvantirani kutni moment: L = nħ. Energija razine: E_n = -13,6 eV/n². Emisija fotona pri prijelazu: hf = E_i - E_f. Serije spektralnih linija: Lymanova (UV), Balmerova (vidljiva), Paschenova (IR)."
+      },
+      {
+        "naslov": "Nuklearna fizika",
+        "tekst": "Atomska jezgra: Z protona, N neutrona, A = Z+N nukleon. Defekt mase: Δm = Z·m_p + N·m_n - m_jezgre. Energija veze: E_v = Δm·c². Radioaktivni raspad: N(t) = N₀·e^(-λt). Vrijeme poluraspada: T₁/₂ = ln2/λ ≈ 0,693/λ. Vrste raspada: alfa (²He⁴), beta⁻ (elektron), beta⁺ (pozitron), gama (foton)."
+      },
+      {
+        "naslov": "Nuklearne reakcije",
+        "tekst": "Fisija: teška jezgra se cijepa na lakše + energija (U-235 + n → Ba + Kr + 3n + ~200 MeV). Fuzija: lake jezgre se spajaju u teže + energija (⁴H → He + energija). Q-vrijednost reakcije: Q = (m_reaktanata - m_produkata)·c². Nuklearne sile su najjače u prirodi, ali kratkog dosega (~10⁻¹⁵ m)."
+      }
+    ],
+    "kljucni_pojmovi": [
+      "Specijalna relativnost", "Dilatacija vremena", "Kontrakcija duljine", "E=mc²",
+      "Kvant energije", "Fotoelektrični efekt", "Planckova konstanta", "De Broglieva valna duljina",
+      "Bohrův model", "Spektralne serije", "Radioaktivni raspad", "Nuklearna fisija", "Nuklearna fuzija"
+    ],
+    "savjeti_za_prolaz": [
+      "E = mc² – Einsteinova najvažnija jednadžba",
+      "Fotoelektrični efekt: E_k = hf - W (izlazni rad)",
+      "Radioaktivni raspad: T₁/₂ – vrijeme poluraspada",
+      "Energija fotona: E = hf = hc/λ",
+      "Razlika između fisije (cijepanje) i fuzije (spajanje)"
+    ],
+    "najcesce_greske": [
+      "Brkanje dilatacije vremena i kontrakcije duljine",
+      "Zaboravljanje izlaznog rada u fotoelektričnom efektu",
+      "Pogrešno računanje s Einsteinovom formulom (c² je jako velik broj!)",
+      "Brkanje alfa, beta i gama raspada"
+    ]
+  }
+]

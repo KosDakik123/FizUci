@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minimum za trojku – FizUči</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>MathJax={tex:{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]'],['$$','$$']]}};</script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+  <style>
+    .min-q { background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--primary); border-radius:0 var(--radius) var(--radius) 0; padding:1rem 1.25rem; margin-bottom:.875rem; box-shadow:var(--shadow-sm); }
+    .min-q-text { font-size:.97rem; margin-bottom:.5rem; }
+    .min-q-answer { background:var(--success-light); border:1px solid #bbf7d0; border-radius:var(--radius-sm); padding:.5rem .875rem; font-size:.9rem; color:#14532d; }
+    .solution-steps-box { display:none; margin-top:.75rem; border-top:1px dashed var(--border); padding-top:.75rem; }
+    .solution-steps-box.open { display:block; }
+    .step-row { display:flex; gap:.75rem; align-items:flex-start; padding:.5rem 0; border-bottom:1px solid var(--border); }
+    .step-row:last-child { border-bottom:none; }
+    .step-num { width:28px;height:28px;border-radius:50%;background:var(--primary);color:white;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;flex-shrink:0; }
+  </style>
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+  <main id="main">
+
+    <div class="page-header" style="background:linear-gradient(135deg,#d97706,#16a34a);">
+      <div class="container">
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="index.html">Početna</a></li><li>Minimum za trojku</li></ol></nav>
+        <h1>✅ Minimum za trojku</h1>
+        <p>Najvažniji zadaci i formule – sve što trebaš znati za prolaz</p>
+      </div>
+    </div>
+
+    <div class="container py-10">
+      <div class="card mb-6" style="border-left:4px solid var(--warning);border-radius:0 var(--radius) var(--radius) 0;">
+        <div class="card-body">
+          <div style="display:flex;gap:.75rem;align-items:flex-start;">
+            <span style="font-size:1.5rem;">💡</span>
+            <div>
+              <h3 class="mb-1">Strategija za prolaz</h3>
+              <p class="text-muted fs-sm" style="margin:0;">Ovi zadaci su označeni kao ključni za prolaz mature. Za svaki zadatak možeš vidjeti točan odgovor i rješenje korak po korak. Nauči ih i sigurno ćeš položiti!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="minContent">
+        <div class="loading"><div class="spinner"></div> Učitavanje…</div>
+      </div>
+    </div>
+
+  </main>
+  <div id="footer-placeholder"></div>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('nav-placeholder').innerHTML = navHTML();
+    document.getElementById('footer-placeholder').innerHTML = footerHTML();
+
+    async function init() {
+      const { questions, chapters } = await loadData();
+      const keyQ = questions.filter(q => q.za_prolaz === true);
+      const chapterMap = Object.fromEntries(chapters.map(c => [c.id, c]));
+      renderByChapter(keyQ, chapterMap, chapters);
+    }
+
+    function renderByChapter(questions, chapterMap, chapters) {
+      const grouped = {};
+      for (const q of questions) {
+        if (!grouped[q.chapter_id]) grouped[q.chapter_id] = [];
+        grouped[q.chapter_id].push(q);
+      }
+
+      const orderedChapters = chapters.filter(c => grouped[c.id]);
+
+      const html = orderedChapters.map(ch => {
+        const style = chapterStyle(ch.id);
+        const qs = grouped[ch.id];
+        const questionsHTML = qs.map((q, i) => {
+          const options = Object.entries(q.options || {}).map(([k, v]) =>
+            `<div style="display:flex;gap:.5rem;align-items:flex-start;padding:.25rem 0;">
+              <span class="badge ${k === q.correct_answer ? 'badge-success' : 'badge-gray'}" style="min-width:28px;justify-content:center;">${k}</span>
+              <span style="font-size:.9rem;${k === q.correct_answer ? 'font-weight:700;color:var(--success);' : ''}">${v}</span>
+            </div>`).join('');
+
+          const stepsHTML = (q.solution_steps || []).map(s =>
+            `<div class="step-row">
+              <div class="step-num">${s.korak}</div>
+              <div>
+                <div class="fw-bold fs-sm">\\(${s.formula}\\)</div>
+                <div class="fs-sm text-muted">${s.objasnjenje}</div>
+              </div>
+            </div>`).join('');
+
+          const qId = `minq-${q.id}`;
+          return `
+          <div class="min-q" id="${qId}">
+            <div class="d-flex justify-between align-center mb-2 flex-wrap gap-2">
+              <div class="d-flex gap-2">
+                <span class="badge ${diffClass(q.difficulty)}">${diffLabel(q.difficulty)}</span>
+                <span class="badge badge-gray">${q.exam_year.replace('_', '/')}</span>
+              </div>
+            </div>
+            <div class="min-q-text">${q.text}</div>
+            <div style="margin:.5rem 0;">${options}</div>
+            ${stepsHTML ? `
+            <button class="btn btn-ghost btn-sm mt-2" onclick="toggleSteps('${qId}-steps', this)" style="color:var(--warning);">
+              💡 Pokaži rješenje korak po korak
+            </button>
+            <div class="solution-steps-box" id="${qId}-steps">
+              ${stepsHTML}
+            </div>` : ''}
+          </div>`;
+        }).join('');
+
+        return `
+        <section class="mb-8" aria-labelledby="mintitle-${ch.id}">
+          <div class="d-flex align-center gap-3 mb-4">
+            <div style="width:44px;height:44px;border-radius:var(--radius);background:${style.bg};display:flex;align-items:center;justify-content:center;font-size:1.4rem;">${style.icon}</div>
+            <div>
+              <h2 id="mintitle-${ch.id}" style="margin:0;">${ch.naziv}</h2>
+              <div class="text-muted fs-sm">${qs.length} ključnih zadataka</div>
+            </div>
+          </div>
+          ${questionsHTML}
+        </section>`;
+      }).join('<hr class="divider">');
+
+      const total = questions.length;
+      document.getElementById('minContent').innerHTML = `
+        <div class="d-flex align-center justify-between mb-6 flex-wrap gap-3">
+          <div class="text-muted fs-sm">${total} ključnih zadataka za prolaz</div>
+          <a href="kviz.html" class="btn btn-primary btn-sm">❓ Vježbaj u kvizu</a>
+        </div>
+        ${html}`;
+
+      if (window.MathJax) MathJax.typesetPromise([document.getElementById('minContent')]);
+    }
+
+    function toggleSteps(id, btn) {
+      const el = document.getElementById(id);
+      const open = el.classList.toggle('open');
+      btn.textContent = open ? '🔼 Sakrij rješenje' : '💡 Pokaži rješenje korak po korak';
+      if (open && window.MathJax) MathJax.typesetPromise([el]);
+    }
+
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Napredak – FizUči</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+  <main id="main">
+
+    <div class="page-header" style="background:linear-gradient(135deg,#7c3aed,#d97706);">
+      <div class="container">
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="index.html">Početna</a></li><li>Napredak</li></ol></nav>
+        <h1>📊 Moj napredak</h1>
+        <p>Prati svoje rezultate i poboljšaj slabe točke</p>
+      </div>
+    </div>
+
+    <div class="container py-10" id="napredakContent">
+      <div class="loading"><div class="spinner"></div> Učitavanje…</div>
+    </div>
+
+  </main>
+  <div id="footer-placeholder"></div>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('nav-placeholder').innerHTML = navHTML();
+    document.getElementById('footer-placeholder').innerHTML = footerHTML();
+
+    async function init() {
+      const { chapters } = await loadData();
+      render(chapters);
+    }
+
+    function render(chapters) {
+      const stats = Progress.getStats();
+      const byChapter = Progress.getByChapter();
+      const sessions = Progress.getSessions();
+      const chapterMap = Object.fromEntries(chapters.map(c => [c.id, c]));
+
+      /* ===== Overview stats ===== */
+      const overviewHTML = `
+      <div class="grid grid-3 mb-8">
+        <div class="stat-card">
+          <div class="stat-value text-primary">${stats.total}</div>
+          <div class="stat-label">Odgovorenih pitanja</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value text-success">${stats.correct}</div>
+          <div class="stat-label">Točnih odgovora</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value ${pctClass(stats.pct)}">${stats.total > 0 ? stats.pct + '%' : '–'}</div>
+          <div class="stat-label">Uspješnost</div>
+        </div>
+      </div>`;
+
+      /* ===== By chapter ===== */
+      const chapterRows = chapters
+        .filter(ch => byChapter[ch.id])
+        .map(ch => {
+          const p = byChapter[ch.id];
+          const pct = p.total > 0 ? Math.round(p.correct / p.total * 100) : 0;
+          const style = chapterStyle(ch.id);
+          return `
+          <tr>
+            <td>
+              <div style="display:flex;align-items:center;gap:.5rem;">
+                <span style="font-size:1.1rem;">${style.icon}</span>
+                <span class="fw-bold">${ch.naziv}</span>
+              </div>
+            </td>
+            <td class="text-center">${p.total}</td>
+            <td class="text-center fw-bold text-success">${p.correct}</td>
+            <td>
+              <div style="display:flex;align-items:center;gap:.5rem;">
+                <div class="progress" style="flex:1;">
+                  <div class="progress-bar ${pctBarClass(pct)}" style="width:${pct}%"></div>
+                </div>
+                <span class="fw-bold fs-sm ${pctClass(pct)}" style="min-width:36px;text-align:right;">${pct}%</span>
+              </div>
+            </td>
+          </tr>`;
+        }).join('');
+
+      const chapterTableHTML = chapterRows
+        ? `<div class="card mb-6">
+            <div class="card-header"><h3 style="margin:0;">📚 Po poglavljima</h3></div>
+            <div style="overflow-x:auto;">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Poglavlje</th>
+                    <th style="text-align:center;">Odg.</th>
+                    <th style="text-align:center;">Točno</th>
+                    <th style="min-width:160px;">Uspješnost</th>
+                  </tr>
+                </thead>
+                <tbody>${chapterRows}</tbody>
+              </table>
+            </div>
+          </div>`
+        : '';
+
+      /* ===== Sessions ===== */
+      const sessionItems = sessions.slice(0, 10).map(s => {
+        const date = new Date(s.ts).toLocaleString('hr-HR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
+        const pct = s.total > 0 ? Math.round(s.correct / s.total * 100) : 0;
+        return `
+        <li style="display:flex;justify-content:space-between;align-items:center;padding:.625rem 1rem;border-bottom:1px solid var(--border);">
+          <div>
+            <div class="fw-bold fs-sm">${s.chapter && s.chapter !== 'sve' && chapterMap[s.chapter] ? chapterMap[s.chapter].naziv : 'Sva poglavlja'}</div>
+            <div class="text-muted" style="font-size:.78rem;">${date}</div>
+          </div>
+          <span class="badge ${pct >= 70 ? 'badge-success' : pct >= 50 ? 'badge-warning' : 'badge-danger'}">${s.correct}/${s.total} (${pct}%)</span>
+        </li>`;
+      }).join('');
+
+      const sessionsHTML = sessions.length > 0
+        ? `<div class="card mb-4">
+            <div class="card-header"><h3 style="margin:0;">🕐 Zadnjih kvizova</h3></div>
+            <ul style="list-style:none;padding:0;margin:0;">${sessionItems}</ul>
+          </div>`
+        : '';
+
+      /* ===== Empty state ===== */
+      const emptyHTML = stats.total === 0 ? `
+        <div class="card mb-8">
+          <div class="card-body empty-state">
+            <span class="empty-state-icon">📊</span>
+            <h3>Još nema podataka</h3>
+            <p class="text-muted">Rješavaj kvizove da počneš pratiti napredak!</p>
+            <a href="kviz.html" class="btn btn-primary mt-4">❓ Pokreni kviz</a>
+          </div>
+        </div>` : '';
+
+      /* ===== Reset ===== */
+      const resetHTML = stats.total > 0 ? `
+        <div class="mt-4 text-center">
+          <button class="btn btn-outline-danger btn-sm" onclick="confirmReset()">
+            🗑️ Resetiraj sav napredak
+          </button>
+        </div>` : '';
+
+      /* ===== CTA ===== */
+      const ctaHTML = `
+        <div class="text-center mt-8">
+          <a href="kviz.html" class="btn btn-primary btn-lg">▶️ Pokreni novi kviz</a>
+        </div>`;
+
+      document.getElementById('napredakContent').innerHTML = overviewHTML + emptyHTML + chapterTableHTML +
+        `<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;align-items:start;">
+          <div>${sessionsHTML}${resetHTML}</div>
+          <div>
+            <div class="card" style="background:var(--warning-light);border-color:#fde68a;">
+              <div class="card-body">
+                <h4 class="mb-2">💡 Preporuka</h4>
+                ${getRecommendation(byChapter, chapterMap)}
+              </div>
+            </div>
+          </div>
+        </div>` + ctaHTML;
+    }
+
+    function getRecommendation(byChapter, chapterMap) {
+      const entries = Object.entries(byChapter);
+      if (entries.length === 0) {
+        return `<p class="fs-sm" style="margin:0;">Počni s kvizom pa ću ti dati preporuke!</p>`;
+      }
+      // Find worst chapter with at least 3 attempts
+      const worst = entries
+        .filter(([, p]) => p.total >= 3)
+        .sort(([, a], [, b]) => (a.correct/a.total) - (b.correct/b.total))[0];
+
+      if (!worst) {
+        return `<p class="fs-sm" style="margin:0;">Rješavaj više zadataka da dobiješ personalizirane preporuke.</p>`;
+      }
+
+      const [id, p] = worst;
+      const pct = Math.round(p.correct / p.total * 100);
+      const ch = chapterMap[id];
+      return `<p class="fs-sm" style="margin:0;">Najslabije ti ide <strong>${ch?.naziv || id}</strong> (${pct}% točnih). <a href="kviz.html?chapter=${id}">Vježbaj to poglavlje →</a></p>`;
+    }
+
+    function confirmReset() {
+      if (confirm('Jeste li sigurni? Svi podaci o napretku bit će trajno obrisani!')) {
+        Progress.reset();
+        location.reload();
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

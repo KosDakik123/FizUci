@@ -1,0 +1,815 @@
+[
+  {
+    "chapter_id": "mehanika",
+    "chapter_naziv": "Mehanika",
+    "formule": [
+      {
+        "naziv": "Brzina (jednoliko gibanje)",
+        "formula": "v = \\frac{s}{t}",
+        "oznake": {
+          "v": "brzina [m/s]",
+          "s": "prijeđeni put [m]",
+          "t": "vrijeme [s]"
+        },
+        "kada_koristiti": "Kada je brzina konstantna (jednoliko gibanje)",
+        "primjer": "Automobil prijeđe 120 km za 1,5 h → v = 120/1,5 = 80 km/h"
+      },
+      {
+        "naziv": "Brzina (jednoliko ubrzano gibanje)",
+        "formula": "v = v_0 + at",
+        "oznake": {
+          "v": "trenutna brzina [m/s]",
+          "v_0": "početna brzina [m/s]",
+          "a": "ubrzanje [m/s²]",
+          "t": "vrijeme [s]"
+        },
+        "kada_koristiti": "Kada se tijelo giba s konstantnim ubrzanjem",
+        "primjer": "Automobil kreće iz mirovanja s a = 2 m/s², nakon 5 s: v = 0 + 2×5 = 10 m/s"
+      },
+      {
+        "naziv": "Put (jednoliko ubrzano gibanje)",
+        "formula": "s = v_0 t + \\frac{1}{2}at^2",
+        "oznake": {
+          "s": "put [m]",
+          "v_0": "početna brzina [m/s]",
+          "t": "vrijeme [s]",
+          "a": "ubrzanje [m/s²]"
+        },
+        "kada_koristiti": "Računanje puta pri konstantnom ubrzanju",
+        "primjer": "s = 0 + ½×2×5² = 25 m"
+      },
+      {
+        "naziv": "Veza brzine i puta",
+        "formula": "v^2 = v_0^2 + 2as",
+        "oznake": {
+          "v": "trenutna brzina [m/s]",
+          "v_0": "početna brzina [m/s]",
+          "a": "ubrzanje [m/s²]",
+          "s": "put [m]"
+        },
+        "kada_koristiti": "Kada nije poznato vrijeme, a traži se veza brzine i puta",
+        "primjer": "Tijelo s v₀=10 m/s kočenjem a=-2 m/s²: staje za s = 100/4 = 25 m"
+      },
+      {
+        "naziv": "Drugi Newtonov zakon",
+        "formula": "F = ma",
+        "oznake": {
+          "F": "rezultantna sila [N]",
+          "m": "masa [kg]",
+          "a": "ubrzanje [m/s²]"
+        },
+        "kada_koristiti": "Uvijek kada se traži sila, masa ili ubrzanje u dinamičkim zadacima",
+        "primjer": "F = 5 kg × 3 m/s² = 15 N"
+      },
+      {
+        "naziv": "Težina tijela",
+        "formula": "G = mg",
+        "oznake": {
+          "G": "težina [N]",
+          "m": "masa [kg]",
+          "g": "gravitacijsko ubrzanje [m/s²], g ≈ 9,81 m/s²"
+        },
+        "kada_koristiti": "Uvijek – težina je sila kojom Zemlja privlači tijelo",
+        "primjer": "Tijelo mase 10 kg: G = 10 × 9,81 = 98,1 N"
+      },
+      {
+        "naziv": "Sila trenja",
+        "formula": "F_t = \\mu N",
+        "oznake": {
+          "F_t": "sila trenja [N]",
+          "\\mu": "koeficijent trenja (bezdimenzionalan)",
+          "N": "normalna sila [N]"
+        },
+        "kada_koristiti": "Zadaci s kretanjem po podlozi uz trenje",
+        "primjer": "μ=0,3, N=100 N → F_t = 0,3 × 100 = 30 N"
+      },
+      {
+        "naziv": "Hookeov zakon",
+        "formula": "F = kx",
+        "oznake": {
+          "F": "sila opruge [N]",
+          "k": "konstanta opruge [N/m]",
+          "x": "istezanje/stlačivanje [m]"
+        },
+        "kada_koristiti": "Zadaci s opružnim sustavima",
+        "primjer": "k = 200 N/m, x = 0,05 m → F = 200×0,05 = 10 N"
+      },
+      {
+        "naziv": "Centripetalna sila",
+        "formula": "F_c = \\frac{mv^2}{r} = m\\omega^2 r",
+        "oznake": {
+          "F_c": "centripetalna sila [N]",
+          "m": "masa [kg]",
+          "v": "brzina [m/s]",
+          "r": "polumjer kružnice [m]",
+          "\\omega": "kutna brzina [rad/s]"
+        },
+        "kada_koristiti": "Kružno gibanje – pronalaženje sile koja drži tijelo na putanji",
+        "primjer": "m=2 kg, v=3 m/s, r=1,5 m → F_c = 2×9/1,5 = 12 N"
+      },
+      {
+        "naziv": "Rad sile",
+        "formula": "W = Fs\\cos\\alpha",
+        "oznake": {
+          "W": "rad [J]",
+          "F": "sila [N]",
+          "s": "pomak [m]",
+          "\\alpha": "kut između sile i pomaka [°]"
+        },
+        "kada_koristiti": "Računanje rada sile pri pomaku tijela",
+        "primjer": "F=50 N, s=10 m, α=30° → W = 50×10×cos30° = 433 J"
+      },
+      {
+        "naziv": "Kinetička energija",
+        "formula": "E_k = \\frac{1}{2}mv^2",
+        "oznake": {
+          "E_k": "kinetička energija [J]",
+          "m": "masa [kg]",
+          "v": "brzina [m/s]"
+        },
+        "kada_koristiti": "Energija gibanja tijela",
+        "primjer": "m=2 kg, v=10 m/s → E_k = ½×2×100 = 100 J"
+      },
+      {
+        "naziv": "Potencijalna energija (gravitacijska)",
+        "formula": "E_p = mgh",
+        "oznake": {
+          "E_p": "potencijalna energija [J]",
+          "m": "masa [kg]",
+          "g": "gravitacijsko ubrzanje [m/s²]",
+          "h": "visina [m]"
+        },
+        "kada_koristiti": "Energija položaja u gravitacijskom polju",
+        "primjer": "m=5 kg, h=10 m → E_p = 5×9,81×10 = 490,5 J"
+      },
+      {
+        "naziv": "Snaga",
+        "formula": "P = \\frac{W}{t} = Fv",
+        "oznake": {
+          "P": "snaga [W]",
+          "W": "rad [J]",
+          "t": "vrijeme [s]",
+          "F": "sila [N]",
+          "v": "brzina [m/s]"
+        },
+        "kada_koristiti": "Koliko brzo se obavlja rad",
+        "primjer": "W=1000 J za t=5 s → P = 200 W"
+      },
+      {
+        "naziv": "Momentum",
+        "formula": "p = mv",
+        "oznake": {
+          "p": "momentum [kg·m/s]",
+          "m": "masa [kg]",
+          "v": "brzina [m/s]"
+        },
+        "kada_koristiti": "Sudari i zadaci s očuvanjem momenta",
+        "primjer": "m=3 kg, v=4 m/s → p = 12 kg·m/s"
+      },
+      {
+        "naziv": "Gravitacijska sila (opća)",
+        "formula": "F = G\\frac{m_1 m_2}{r^2}",
+        "oznake": {
+          "F": "gravitacijska sila [N]",
+          "G": "gravitacijska konstanta = 6,674×10⁻¹¹ N·m²/kg²",
+          "m_1, m_2": "mase tijela [kg]",
+          "r": "udaljenost između tijela [m]"
+        },
+        "kada_koristiti": "Gravitacijska sila između dva tijela",
+        "primjer": "Zemlja-Mjesec: F = 6,674×10⁻¹¹ × 5,97×10²⁴ × 7,35×10²² / (3,84×10⁸)²"
+      }
+    ]
+  },
+  {
+    "chapter_id": "hidromehanika",
+    "chapter_naziv": "Hidromehanika",
+    "formule": [
+      {
+        "naziv": "Tlak",
+        "formula": "p = \\frac{F}{A}",
+        "oznake": {
+          "p": "tlak [Pa = N/m²]",
+          "F": "sila [N]",
+          "A": "površina [m²]"
+        },
+        "kada_koristiti": "Definicija tlaka – sila po jedinici površine",
+        "primjer": "F=1000 N, A=2 m² → p = 500 Pa"
+      },
+      {
+        "naziv": "Hidrostatički tlak",
+        "formula": "p = p_0 + \\rho g h",
+        "oznake": {
+          "p": "tlak na dubini h [Pa]",
+          "p_0": "atmosferski tlak [Pa] ≈ 10⁵ Pa",
+          "\\rho": "gustoća tekućine [kg/m³]",
+          "g": "gravitacijsko ubrzanje [m/s²]",
+          "h": "dubina [m]"
+        },
+        "kada_koristiti": "Tlak na određenoj dubini u tekućini",
+        "primjer": "h=10 m, voda → p = 10⁵ + 1000×9,81×10 ≈ 1,98×10⁵ Pa"
+      },
+      {
+        "naziv": "Gustoća",
+        "formula": "\\rho = \\frac{m}{V}",
+        "oznake": {
+          "\\rho": "gustoća [kg/m³]",
+          "m": "masa [kg]",
+          "V": "volumen [m³]"
+        },
+        "kada_koristiti": "Pronalaženje gustoće, mase ili volumena tvari",
+        "primjer": "ρ_voda = 1000 kg/m³, ρ_zrak ≈ 1,29 kg/m³"
+      },
+      {
+        "naziv": "Arhimedov zakon (uzgon)",
+        "formula": "F_u = \\rho_{tek} \\cdot V_{ur} \\cdot g",
+        "oznake": {
+          "F_u": "uzgonska sila [N]",
+          "\\rho_{tek}": "gustoća tekućine [kg/m³]",
+          "V_{ur}": "uronjeni volumen tijela [m³]",
+          "g": "gravitacijsko ubrzanje [m/s²]"
+        },
+        "kada_koristiti": "Sila uzgona na tijelo uronjeno u tekućinu",
+        "primjer": "V=0,001 m³ u vodi → F_u = 1000×0,001×9,81 = 9,81 N"
+      },
+      {
+        "naziv": "Bernoullijeva jednadžba",
+        "formula": "p + \\frac{1}{2}\\rho v^2 + \\rho g h = \\text{konst}",
+        "oznake": {
+          "p": "tlak [Pa]",
+          "\\rho": "gustoća fluida [kg/m³]",
+          "v": "brzina fluida [m/s]",
+          "h": "visina [m]"
+        },
+        "kada_koristiti": "Strujanje idealnog fluida – veza tlaka, brzine i visine",
+        "primjer": "Gdje je brzina veća, tlak je manji (aerodinamika krila)"
+      },
+      {
+        "naziv": "Jednadžba kontinuiteta",
+        "formula": "A_1 v_1 = A_2 v_2",
+        "oznake": {
+          "A_1, A_2": "poprečni presjek cijevi [m²]",
+          "v_1, v_2": "brzina fluida [m/s]"
+        },
+        "kada_koristiti": "Strujanje nerastezljivog fluida kroz cijev promjenjivog presjeka",
+        "primjer": "Cijev se suzi s A₁=0,01 m² na A₂=0,005 m²: v₂ = 2v₁"
+      },
+      {
+        "naziv": "Pascalov zakon (hidraulički stroj)",
+        "formula": "\\frac{F_1}{A_1} = \\frac{F_2}{A_2}",
+        "oznake": {
+          "F_1, F_2": "sile na klipove [N]",
+          "A_1, A_2": "površine klipova [m²]"
+        },
+        "kada_koristiti": "Hidraulički sustavi (kočnice, preše)",
+        "primjer": "A₂/A₁ = 10 → F₂ = 10F₁ (deseterostruko pojačanje sile)"
+      }
+    ]
+  },
+  {
+    "chapter_id": "termodinamika",
+    "chapter_naziv": "Termodinamika",
+    "formule": [
+      {
+        "naziv": "Pretvorba temperature",
+        "formula": "T[K] = T[°C] + 273{,}15",
+        "oznake": {
+          "T": "temperatura [K ili °C]"
+        },
+        "kada_koristiti": "Uvijek u plinskim zakonima – temperatura mora biti u K!",
+        "primjer": "20°C = 293,15 K"
+      },
+      {
+        "naziv": "Jednadžba stanja idealnog plina",
+        "formula": "pV = nRT",
+        "oznake": {
+          "p": "tlak [Pa]",
+          "V": "volumen [m³]",
+          "n": "količina tvari [mol]",
+          "R": "opća plinska konstanta = 8,314 J/(mol·K)",
+          "T": "temperatura [K]"
+        },
+        "kada_koristiti": "Stanje idealnog plina u bilo kojoj situaciji",
+        "primjer": "1 mol plina na 273 K i 10⁵ Pa: V = nRT/p = 1×8,314×273/10⁵ = 0,0227 m³"
+      },
+      {
+        "naziv": "Kombinirani plinski zakon",
+        "formula": "\\frac{p_1 V_1}{T_1} = \\frac{p_2 V_2}{T_2}",
+        "oznake": {
+          "p_1, p_2": "tlak [Pa]",
+          "V_1, V_2": "volumen [m³]",
+          "T_1, T_2": "temperatura [K]"
+        },
+        "kada_koristiti": "Promjena stanja plina – najkorištenija jednadžba",
+        "primjer": "Standardni uvjeti (STP): p₀=10⁵ Pa, T₀=273 K"
+      },
+      {
+        "naziv": "Toplinsko širenje (linearno)",
+        "formula": "\\Delta L = L_0 \\alpha \\Delta T",
+        "oznake": {
+          "\\Delta L": "promjena duljine [m]",
+          "L_0": "početna duljina [m]",
+          "\\alpha": "koeficijent linearnog širenja [1/K]",
+          "\\Delta T": "promjena temperature [K ili °C]"
+        },
+        "kada_koristiti": "Promjena duljine čvrstog tijela s temperaturom",
+        "primjer": "Čelična šina L₀=10 m, α=12×10⁻⁶/K, ΔT=50°C → ΔL = 6 mm"
+      },
+      {
+        "naziv": "Toplina (promjena temperature)",
+        "formula": "Q = mc\\Delta T",
+        "oznake": {
+          "Q": "toplina [J]",
+          "m": "masa [kg]",
+          "c": "specifični toplinski kapacitet [J/(kg·K)]",
+          "\\Delta T": "promjena temperature [K ili °C]"
+        },
+        "kada_koristiti": "Grijanje/hlađenje tijela bez promjene stanja",
+        "primjer": "Voda c=4186 J/(kg·K): Q = 2×4186×50 = 418 600 J"
+      },
+      {
+        "naziv": "Toplina (promjena stanja)",
+        "formula": "Q = mL",
+        "oznake": {
+          "Q": "toplina [J]",
+          "m": "masa [kg]",
+          "L": "specifična latentna toplina [J/kg]"
+        },
+        "kada_koristiti": "Taljenje, skrućivanje, isparavanje, kondenzacija",
+        "primjer": "L_t(led) = 334 kJ/kg, L_i(voda) = 2260 kJ/kg"
+      },
+      {
+        "naziv": "Prvi zakon termodinamike",
+        "formula": "\\Delta U = Q - W",
+        "oznake": {
+          "\\Delta U": "promjena unutarnje energije [J]",
+          "Q": "primljena toplina [J]",
+          "W": "rad koji sustav obavi [J]"
+        },
+        "kada_koristiti": "Termodinamički procesi – energetska bilanca",
+        "primjer": "Plin primi Q=500 J, obavi W=200 J → ΔU = 300 J"
+      },
+      {
+        "naziv": "Rad plina (izobarni proces)",
+        "formula": "W = p \\Delta V = p(V_2 - V_1)",
+        "oznake": {
+          "W": "rad [J]",
+          "p": "tlak [Pa]",
+          "\\Delta V": "promjena volumena [m³]"
+        },
+        "kada_koristiti": "Rad koji plin obavlja pri konstantnom tlaku",
+        "primjer": "p=2×10⁵ Pa, ΔV=0,003 m³ → W = 600 J"
+      },
+      {
+        "naziv": "Korisnost toplinskog stroja",
+        "formula": "\\eta = \\frac{W}{Q_1} = 1 - \\frac{Q_2}{Q_1} = 1 - \\frac{T_2}{T_1}",
+        "oznake": {
+          "\\eta": "korisnost (0 do 1)",
+          "W": "koristan rad [J]",
+          "Q_1": "primljena toplina [J]",
+          "Q_2": "odana toplina [J]",
+          "T_1, T_2": "temperature izvora i hladnjaka [K]"
+        },
+        "kada_koristiti": "Carnotov i drugi toplinski strojevi",
+        "primjer": "T₁=600 K, T₂=300 K → η = 1 - 300/600 = 0,5 (50%)"
+      }
+    ]
+  },
+  {
+    "chapter_id": "elektricitet_magnetizam",
+    "chapter_naziv": "Elektricitet i Magnetizam",
+    "formule": [
+      {
+        "naziv": "Coulombov zakon",
+        "formula": "F = k \\frac{q_1 q_2}{r^2}",
+        "oznake": {
+          "F": "električna sila [N]",
+          "k": "Coulombova konstanta = 9×10⁹ N·m²/C²",
+          "q_1, q_2": "električni naboji [C]",
+          "r": "udaljenost između naboja [m]"
+        },
+        "kada_koristiti": "Sila između dva točkasta naboja",
+        "primjer": "q₁=q₂=1 μC, r=0,1 m → F = 9×10⁹×10⁻¹²/0,01 = 0,9 N"
+      },
+      {
+        "naziv": "Električno polje",
+        "formula": "E = \\frac{F}{q} = k\\frac{Q}{r^2}",
+        "oznake": {
+          "E": "jakost el. polja [N/C = V/m]",
+          "F": "sila na probni naboj [N]",
+          "q": "probni naboj [C]",
+          "Q": "naboj izvora polja [C]",
+          "r": "udaljenost [m]"
+        },
+        "kada_koristiti": "Jakost električnog polja točkastog naboja",
+        "primjer": "Q=10 nC, r=0,3 m → E = 9×10⁹×10×10⁻⁹/0,09 = 1000 V/m"
+      },
+      {
+        "naziv": "Električni potencijal",
+        "formula": "V = k\\frac{Q}{r}",
+        "oznake": {
+          "V": "električni potencijal [V]",
+          "k": "Coulombova konstanta",
+          "Q": "naboj [C]",
+          "r": "udaljenost [m]"
+        },
+        "kada_koristiti": "Potencijal točkastog naboja",
+        "primjer": "Q=1 μC, r=0,1 m → V = 9×10⁹×10⁻⁶/0,1 = 90 000 V"
+      },
+      {
+        "naziv": "Ohmov zakon",
+        "formula": "U = IR",
+        "oznake": {
+          "U": "napon [V]",
+          "I": "struja [A]",
+          "R": "otpor [Ω]"
+        },
+        "kada_koristiti": "Svugdje u strujnim krugovima!",
+        "primjer": "I=2 A, R=10 Ω → U = 20 V"
+      },
+      {
+        "naziv": "Električna snaga",
+        "formula": "P = UI = I^2 R = \\frac{U^2}{R}",
+        "oznake": {
+          "P": "snaga [W]",
+          "U": "napon [V]",
+          "I": "struja [A]",
+          "R": "otpor [Ω]"
+        },
+        "kada_koristiti": "Snaga trošila u strujnom krugu",
+        "primjer": "U=230 V, R=529 Ω → P = 230²/529 = 100 W"
+      },
+      {
+        "naziv": "Serijski spoj otpora",
+        "formula": "R_{uk} = R_1 + R_2 + R_3 + \\ldots",
+        "oznake": {
+          "R_{uk}": "ukupni otpor [Ω]",
+          "R_1, R_2, ...": "pojedinačni otpori [Ω]"
+        },
+        "kada_koristiti": "Otpori spojeni jedan za drugim (ista struja)",
+        "primjer": "R₁=2Ω, R₂=3Ω, R₃=5Ω → R_uk = 10 Ω"
+      },
+      {
+        "naziv": "Paralelni spoj otpora",
+        "formula": "\\frac{1}{R_{uk}} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\ldots",
+        "oznake": {
+          "R_{uk}": "ukupni otpor [Ω]",
+          "R_1, R_2": "pojedinačni otpori [Ω]"
+        },
+        "kada_koristiti": "Otpori spojeni usporedno (isti napon)",
+        "primjer": "R₁=R₂=10 Ω → R_uk = 5 Ω"
+      },
+      {
+        "naziv": "Kapacitet kondenzatora",
+        "formula": "C = \\frac{Q}{U}",
+        "oznake": {
+          "C": "kapacitet [F]",
+          "Q": "naboj [C]",
+          "U": "napon [V]"
+        },
+        "kada_koristiti": "Definicija kapaciteta",
+        "primjer": "Q=0,001 C, U=100 V → C = 10 μF"
+      },
+      {
+        "naziv": "Energija kondenzatora",
+        "formula": "W = \\frac{1}{2}CU^2 = \\frac{Q^2}{2C}",
+        "oznake": {
+          "W": "pohranjena energija [J]",
+          "C": "kapacitet [F]",
+          "U": "napon [V]",
+          "Q": "naboj [C]"
+        },
+        "kada_koristiti": "Energija pohranjena u kondenzatoru",
+        "primjer": "C=100 μF, U=50 V → W = ½×10⁻⁴×2500 = 0,125 J"
+      },
+      {
+        "naziv": "Lorentzova sila na naboj",
+        "formula": "F = qvB\\sin\\alpha",
+        "oznake": {
+          "F": "sila [N]",
+          "q": "naboj [C]",
+          "v": "brzina [m/s]",
+          "B": "magnetska indukcija [T]",
+          "\\alpha": "kut između v i B"
+        },
+        "kada_koristiti": "Sila na nabijenu česticu u magnetskom polju",
+        "primjer": "q=1,6×10⁻¹⁹ C, v=10⁶ m/s, B=0,1 T, α=90° → F = 1,6×10⁻¹⁴ N"
+      },
+      {
+        "naziv": "Sila na vodič sa strujom u B",
+        "formula": "F = BIL\\sin\\alpha",
+        "oznake": {
+          "F": "sila [N]",
+          "B": "magnetska indukcija [T]",
+          "I": "struja [A]",
+          "L": "duljina vodiča [m]",
+          "\\alpha": "kut između struje i B"
+        },
+        "kada_koristiti": "Elektromotori i galvanometri",
+        "primjer": "B=0,5 T, I=2 A, L=0,1 m, α=90° → F = 0,1 N"
+      },
+      {
+        "naziv": "Faradayev zakon indukcije",
+        "formula": "\\varepsilon = -\\frac{\\Delta\\Phi}{\\Delta t}",
+        "oznake": {
+          "\\varepsilon": "inducirana EMF [V]",
+          "\\Delta\\Phi": "promjena magnetskog toka [Wb]",
+          "\\Delta t": "vremenski interval [s]"
+        },
+        "kada_koristiti": "Induciranje elektromotorne sile promjenom magnetskog toka",
+        "primjer": "ΔΦ=0,5 Wb za Δt=0,1 s → ε = 5 V"
+      },
+      {
+        "naziv": "Magnetski tok",
+        "formula": "\\Phi = BA\\cos\\alpha",
+        "oznake": {
+          "\\Phi": "magnetski tok [Wb = T·m²]",
+          "B": "magnetska indukcija [T]",
+          "A": "površina petlje [m²]",
+          "\\alpha": "kut između B i normale površine"
+        },
+        "kada_koristiti": "Računanje magnetskog toka kroz petlju",
+        "primjer": "B=0,2 T, A=0,05 m², α=0° → Φ = 0,01 Wb"
+      }
+    ]
+  },
+  {
+    "chapter_id": "titranje_valovi",
+    "chapter_naziv": "Titranje i Valovi",
+    "formule": [
+      {
+        "naziv": "Jednadžba harmonijskog titranja",
+        "formula": "x(t) = A\\cos(\\omega t + \\varphi)",
+        "oznake": {
+          "x": "položaj [m]",
+          "A": "amplituda [m]",
+          "\\omega": "kružna frekvencija [rad/s]",
+          "t": "vrijeme [s]",
+          "\\varphi": "početna faza [rad]"
+        },
+        "kada_koristiti": "Opis položaja oscilatora u ovisnosti o vremenu",
+        "primjer": "A=0,1 m, f=2 Hz → x(t) = 0,1·cos(4πt)"
+      },
+      {
+        "naziv": "Veza frekvencije i kružne frekvencije",
+        "formula": "\\omega = 2\\pi f = \\frac{2\\pi}{T}",
+        "oznake": {
+          "\\omega": "kružna frekvencija [rad/s]",
+          "f": "frekvencija [Hz]",
+          "T": "period [s]"
+        },
+        "kada_koristiti": "Pretvorba između f, T i ω",
+        "primjer": "f=50 Hz → ω = 2π×50 ≈ 314 rad/s"
+      },
+      {
+        "naziv": "Period matematičkog njihala",
+        "formula": "T = 2\\pi\\sqrt{\\frac{L}{g}}",
+        "oznake": {
+          "T": "period [s]",
+          "L": "duljina niti [m]",
+          "g": "gravitacijsko ubrzanje [m/s²]"
+        },
+        "kada_koristiti": "Period njihala – ne ovisi o masi ni amplitudi (za male kutove)!",
+        "primjer": "L=1 m → T = 2π√(1/9,81) ≈ 2,01 s"
+      },
+      {
+        "naziv": "Period opruge",
+        "formula": "T = 2\\pi\\sqrt{\\frac{m}{k}}",
+        "oznake": {
+          "T": "period [s]",
+          "m": "masa [kg]",
+          "k": "konstanta opruge [N/m]"
+        },
+        "kada_koristiti": "Period mase na opruzi",
+        "primjer": "m=0,5 kg, k=200 N/m → T = 2π√(0,0025) ≈ 0,314 s"
+      },
+      {
+        "naziv": "Brzina vala",
+        "formula": "v = \\lambda f = \\frac{\\lambda}{T}",
+        "oznake": {
+          "v": "brzina vala [m/s]",
+          "\\lambda": "valna duljina [m]",
+          "f": "frekvencija [Hz]",
+          "T": "period [s]"
+        },
+        "kada_koristiti": "Osnovna veza između brzine, valne duljine i frekvencije vala",
+        "primjer": "Zvuk: v=340 m/s, f=1000 Hz → λ = 0,34 m"
+      },
+      {
+        "naziv": "Energija oscilatora",
+        "formula": "E = \\frac{1}{2}kA^2 = \\frac{1}{2}m\\omega^2 A^2",
+        "oznake": {
+          "E": "ukupna energija [J]",
+          "k": "konstanta opruge [N/m]",
+          "A": "amplituda [m]",
+          "m": "masa [kg]",
+          "\\omega": "kružna frekvencija [rad/s]"
+        },
+        "kada_koristiti": "Ukupna energija harmonijskog oscilatora (konstantna)",
+        "primjer": "k=50 N/m, A=0,1 m → E = ½×50×0,01 = 0,25 J"
+      },
+      {
+        "naziv": "Dopplerov efekt",
+        "formula": "f' = f \\frac{v \\pm v_{pr}}{v \\mp v_{izv}}",
+        "oznake": {
+          "f'": "opažena frekvencija [Hz]",
+          "f": "izvorna frekvencija [Hz]",
+          "v": "brzina zvuka [m/s]",
+          "v_{pr}": "brzina promatrača [m/s]",
+          "v_{izv}": "brzina izvora [m/s]"
+        },
+        "kada_koristiti": "Promjena frekvencije zbog relativnog gibanja izvora i promatrača",
+        "primjer": "Izvor se približava → gornji znak: f' > f"
+      },
+      {
+        "naziv": "Stojna valovi na žici (osnovna)",
+        "formula": "f_n = n\\frac{v}{2L},\\quad n=1,2,3,\\ldots",
+        "oznake": {
+          "f_n": "n-ta harmonijska frekvencija [Hz]",
+          "v": "brzina vala na žici [m/s]",
+          "L": "duljina žice [m]",
+          "n": "red harmonika"
+        },
+        "kada_koristiti": "Žičani instrumenti i žice pričvršćene na oba kraja",
+        "primjer": "L=0,5 m, v=200 m/s → f₁ = 200 Hz (osnovna)"
+      }
+    ]
+  },
+  {
+    "chapter_id": "optika",
+    "chapter_naziv": "Optika",
+    "formule": [
+      {
+        "naziv": "Snellov zakon loma",
+        "formula": "n_1 \\sin\\theta_1 = n_2 \\sin\\theta_2",
+        "oznake": {
+          "n_1, n_2": "indeksi loma prvog i drugog medija",
+          "\\theta_1": "kut upada [°]",
+          "\\theta_2": "kut loma [°]"
+        },
+        "kada_koristiti": "Lom svjetlosti na granici dvaju medija",
+        "primjer": "Zrak(n=1) → staklo(n=1,5), θ₁=30° → sinθ₂ = sin30°/1,5 → θ₂≈19,5°"
+      },
+      {
+        "naziv": "Indeks loma",
+        "formula": "n = \\frac{c}{v}",
+        "oznake": {
+          "n": "indeks loma (bezdimenzionalan)",
+          "c": "brzina svjetlosti u vakuumu = 3×10⁸ m/s",
+          "v": "brzina svjetlosti u mediju [m/s]"
+        },
+        "kada_koristiti": "Pronalaženje brzine svjetlosti u mediju",
+        "primjer": "n_staklo=1,5 → v = 3×10⁸/1,5 = 2×10⁸ m/s"
+      },
+      {
+        "naziv": "Kritični kut totalne refleksije",
+        "formula": "\\sin\\theta_k = \\frac{n_2}{n_1}",
+        "oznake": {
+          "\\theta_k": "kritični kut [°]",
+          "n_1": "indeks loma gušćeg medija",
+          "n_2": "indeks loma rjeđeg medija"
+        },
+        "kada_koristiti": "Kut pri kojem nastaje totalna unutarnja refleksija (n₁ > n₂)",
+        "primjer": "n₁=1,5, n₂=1 → sinθ_k = 1/1,5 → θ_k ≈ 41,8°"
+      },
+      {
+        "naziv": "Jednadžba tanje leće",
+        "formula": "\\frac{1}{f} = \\frac{1}{d_o} + \\frac{1}{d_i}",
+        "oznake": {
+          "f": "žarišna duljina [m]",
+          "d_o": "udaljenost predmeta od leće [m]",
+          "d_i": "udaljenost slike od leće [m]"
+        },
+        "kada_koristiti": "Položaj slike i predmeta za leće i sferna ogledala",
+        "primjer": "f=20 cm, d_o=30 cm → 1/d_i = 1/20 - 1/30 = 1/60 → d_i = 60 cm"
+      },
+      {
+        "naziv": "Povećanje leće/ogledala",
+        "formula": "m = -\\frac{d_i}{d_o} = \\frac{y_i}{y_o}",
+        "oznake": {
+          "m": "povećanje (bezdimenzionalno)",
+          "d_i": "udaljenost slike [m]",
+          "d_o": "udaljenost predmeta [m]",
+          "y_i": "visina slike [m]",
+          "y_o": "visina predmeta [m]"
+        },
+        "kada_koristiti": "Veličina i orijentacija slike",
+        "primjer": "d_o=30 cm, d_i=60 cm → m = -60/30 = -2 (obrnuta, dvostruka)"
+      },
+      {
+        "naziv": "Youngov pokus – konstruktivni maksimumi",
+        "formula": "d\\sin\\theta = m\\lambda,\\quad y_m = \\frac{m\\lambda L}{d}",
+        "oznake": {
+          "d": "razmak između prorezа [m]",
+          "\\theta": "kut difrakcijskog maksimuma",
+          "m": "red maksimuma (0, ±1, ±2, ...)",
+          "\\lambda": "valna duljina [m]",
+          "L": "udaljenost zaslona [m]",
+          "y_m": "položaj m-tog maksimuma [m]"
+        },
+        "kada_koristiti": "Youngov dvoprozorni pokus i difrakcijska rešetka",
+        "primjer": "λ=600 nm, d=0,3 mm, L=2 m, m=1 → y = 4 mm"
+      }
+    ]
+  },
+  {
+    "chapter_id": "moderna_fizika",
+    "chapter_naziv": "Moderna Fizika",
+    "formule": [
+      {
+        "naziv": "Ekvivalencija mase i energije",
+        "formula": "E = mc^2",
+        "oznake": {
+          "E": "energija [J]",
+          "m": "masa [kg]",
+          "c": "brzina svjetlosti = 3×10⁸ m/s"
+        },
+        "kada_koristiti": "Pretvorba mase u energiju (nuklearne reakcije)",
+        "primjer": "Δm=1 u = 1,66×10⁻²⁷ kg → ΔE = 1,66×10⁻²⁷×(3×10⁸)² ≈ 931 MeV"
+      },
+      {
+        "naziv": "Energija fotona",
+        "formula": "E = hf = \\frac{hc}{\\lambda}",
+        "oznake": {
+          "E": "energija fotona [J]",
+          "h": "Planckova konstanta = 6,626×10⁻³⁴ J·s",
+          "f": "frekvencija [Hz]",
+          "c": "brzina svjetlosti [m/s]",
+          "\\lambda": "valna duljina [m]"
+        },
+        "kada_koristiti": "Energija fotona (kvantizacija energije)",
+        "primjer": "λ=400 nm → E = 6,626×10⁻³⁴×3×10⁸/4×10⁻⁷ ≈ 4,97×10⁻¹⁹ J ≈ 3,1 eV"
+      },
+      {
+        "naziv": "Fotoelektrični efekt",
+        "formula": "E_k = hf - W",
+        "oznake": {
+          "E_k": "maksimalna kinetička energija izbijenih elektrona [J]",
+          "h": "Planckova konstanta [J·s]",
+          "f": "frekvencija svjetlosti [Hz]",
+          "W": "izlazni rad materijala [J]"
+        },
+        "kada_koristiti": "Fotoelektrični efekt – energija izbijenih elektrona",
+        "primjer": "f=10¹⁵ Hz, W=2 eV → E_k = 6,626×10⁻³⁴×10¹⁵ - 3,2×10⁻¹⁹"
+      },
+      {
+        "naziv": "De Broglieva valna duljina",
+        "formula": "\\lambda = \\frac{h}{p} = \\frac{h}{mv}",
+        "oznake": {
+          "\\lambda": "de Broglieva valna duljina [m]",
+          "h": "Planckova konstanta [J·s]",
+          "p": "momentum [kg·m/s]",
+          "m": "masa [kg]",
+          "v": "brzina [m/s]"
+        },
+        "kada_koristiti": "Val-čestični dualizam – valna duljina čestica",
+        "primjer": "Elektron v=10⁶ m/s → λ = 6,626×10⁻³⁴/(9,11×10⁻³¹×10⁶) ≈ 0,73 nm"
+      },
+      {
+        "naziv": "Energija atomske razine (vodik)",
+        "formula": "E_n = -\\frac{13{,}6 \\text{ eV}}{n^2}",
+        "oznake": {
+          "E_n": "energija n-te razine [eV]",
+          "n": "glavni kvantni broj (n = 1, 2, 3, ...)"
+        },
+        "kada_koristiti": "Energija razina u atomu vodika i frekvencija emitiranih fotona",
+        "primjer": "E₁ = -13,6 eV, E₂ = -3,4 eV, E₃ = -1,51 eV"
+      },
+      {
+        "naziv": "Dilatacija vremena",
+        "formula": "\\Delta t = \\frac{\\Delta t_0}{\\sqrt{1 - v^2/c^2}} = \\gamma \\Delta t_0",
+        "oznake": {
+          "\\Delta t": "izmjereno vrijeme [s]",
+          "\\Delta t_0": "vlastito vrijeme (mirujući promatrač) [s]",
+          "v": "brzina gibanja [m/s]",
+          "c": "brzina svjetlosti [m/s]",
+          "\\gamma": "Lorentzov faktor"
+        },
+        "kada_koristiti": "Relativistički efekti pri velikim brzinama",
+        "primjer": "v=0,8c → γ = 1/√(1-0,64) = 1/0,6 = 5/3"
+      },
+      {
+        "naziv": "Zakon radioaktivnog raspada",
+        "formula": "N(t) = N_0 e^{-\\lambda t} = N_0 \\left(\\frac{1}{2}\\right)^{t/T_{1/2}}",
+        "oznake": {
+          "N(t)": "broj nestabilnih jezgara u trenutku t",
+          "N_0": "početni broj jezgara",
+          "\\lambda": "konstanta raspada [1/s]",
+          "t": "vrijeme [s]",
+          "T_{1/2}": "poluvrijeme raspada [s]"
+        },
+        "kada_koristiti": "Radioaktivni raspad – koliko je preostalo jezgara",
+        "primjer": "Nakon 3 poluraspada ostaje N₀/8 = 12,5%"
+      },
+      {
+        "naziv": "Poluvrijeme raspada",
+        "formula": "T_{1/2} = \\frac{\\ln 2}{\\lambda} \\approx \\frac{0{,}693}{\\lambda}",
+        "oznake": {
+          "T_{1/2}": "poluvrijeme raspada [s]",
+          "\\lambda": "konstanta raspada [1/s]"
+        },
+        "kada_koristiti": "Veza između konstante raspada i poluvremena",
+        "primjer": "C-14: T₁/₂ ≈ 5730 godina"
+      }
+    ]
+  }
+]

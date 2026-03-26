@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poglavlja – FizUči</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>MathJax={tex:{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]'],['$$','$$']]}};</script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+  <style>
+    .theory-block { background:#f8fafc; border:1px solid var(--border); border-radius:var(--radius-sm); padding:1rem; margin-bottom:.75rem; }
+    .chapter-section { scroll-margin-top: 100px; }
+    .concept-tag { display:inline-block; background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-full); padding:.15rem .6rem; font-size:.8rem; color:var(--text-secondary); margin:.2rem; }
+    .tip-item { display:flex; gap:.6rem; align-items:flex-start; padding:.4rem 0; border-bottom:1px solid var(--border); font-size:.9rem; }
+    .tip-item:last-child { border-bottom:none; }
+    .mistake-item { display:flex; gap:.6rem; align-items:flex-start; padding:.4rem 0; font-size:.9rem; color:var(--danger); }
+  </style>
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+  <main id="main">
+
+    <div class="page-header" style="background:linear-gradient(135deg,#1d4ed8,#7c3aed);">
+      <div class="container">
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="index.html">Početna</a></li><li>Poglavlja</li></ol></nav>
+        <h1>📚 Poglavlja fizike</h1>
+        <p>Teorija, ključni pojmovi, savjeti i zadaci po poglavljima</p>
+      </div>
+    </div>
+
+    <!-- Sticky chapter navigation -->
+    <nav style="background:var(--surface);border-bottom:1px solid var(--border);padding:.5rem 0;position:sticky;top:60px;z-index:40;overflow-x:auto;" aria-label="Poglavlja">
+      <div class="container" style="display:flex;gap:.5rem;white-space:nowrap;" id="chapterNav"></div>
+    </nav>
+
+    <div class="container py-10" id="chaptersContent">
+      <div class="loading"><div class="spinner"></div> Učitavanje poglavlja…</div>
+    </div>
+
+  </main>
+  <div id="footer-placeholder"></div>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('nav-placeholder').innerHTML = navHTML();
+    document.getElementById('footer-placeholder').innerHTML = footerHTML();
+
+    async function init() {
+      const { chapters, questions } = await loadData();
+      renderNav(chapters);
+      renderChapters(chapters, questions);
+      // Navigate to anchor if hash present
+      if (location.hash) {
+        setTimeout(() => {
+          const el = document.querySelector(location.hash);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 300);
+      }
+    }
+
+    function renderNav(chapters) {
+      const nav = document.getElementById('chapterNav');
+      nav.innerHTML = chapters.map(ch => {
+        const style = chapterStyle(ch.id);
+        return `<a href="#${ch.id}" style="padding:.35rem .8rem;border-radius:var(--radius-full);background:${style.bg};color:${style.color};font-weight:600;font-size:.82rem;text-decoration:none;transition:opacity .15s;" onmouseover="this.style.opacity='.75'" onmouseout="this.style.opacity='1'">${style.icon} ${ch.naziv}</a>`;
+      }).join('');
+    }
+
+    function renderChapters(chapters, questions) {
+      const byChapter = Progress.getByChapter();
+      const html = chapters.map(ch => {
+        const style = chapterStyle(ch.id);
+        const chQ = questions.filter(q => q.chapter_id === ch.id);
+        const easy = chQ.filter(q => q.difficulty === 'lako').length;
+        const med = chQ.filter(q => q.difficulty === 'srednje').length;
+        const hard = chQ.filter(q => q.difficulty === 'tesko').length;
+        const prog = byChapter[ch.id];
+        const pct = prog && prog.total > 0 ? Math.round(prog.correct / prog.total * 100) : null;
+
+        const theoryHTML = (ch.teorija || []).map(t => `
+          <div class="theory-block">
+            <h4 style="margin-bottom:.4rem;">${t.naslov}</h4>
+            <p class="text-muted fs-sm" style="margin:0;">${t.tekst}</p>
+          </div>`).join('');
+
+        const conceptsHTML = (ch.kljucni_pojmovi || []).map(k => `<span class="concept-tag">${k}</span>`).join('');
+
+        const tipsHTML = (ch.savjeti_za_prolaz || []).map(t => `
+          <div class="tip-item"><span>✅</span><span>${t}</span></div>`).join('');
+
+        const mistakesHTML = (ch.najcesce_greske || []).map(m => `
+          <div class="mistake-item"><span>⚠️</span><span style="color:var(--text-secondary);">${m}</span></div>`).join('');
+
+        return `
+        <section class="chapter-section mb-12" id="${ch.id}" aria-labelledby="title-${ch.id}">
+          <!-- Chapter header -->
+          <div class="card mb-6" style="border-top:5px solid ${style.color};">
+            <div class="card-body">
+              <div class="d-flex align-center justify-between flex-wrap gap-3 mb-4">
+                <div class="d-flex align-center gap-3">
+                  <div style="width:52px;height:52px;border-radius:var(--radius);background:${style.bg};display:flex;align-items:center;justify-content:center;font-size:1.6rem;">${style.icon}</div>
+                  <div>
+                    <h2 id="title-${ch.id}" style="margin:0;">${ch.naziv}</h2>
+                    <p class="text-muted fs-sm" style="margin:0;">${ch.opis}</p>
+                  </div>
+                </div>
+                <a href="kviz.html?chapter=${ch.id}" class="btn btn-primary btn-sm">❓ Kviz iz ovog poglavlja</a>
+              </div>
+
+              <!-- Stats row -->
+              <div style="display:flex;gap:1rem;flex-wrap:wrap;padding:.875rem;background:var(--bg);border-radius:var(--radius);margin-bottom:1rem;">
+                <div class="text-center" style="min-width:60px;">
+                  <div class="fw-bold" style="font-size:1.4rem;">${chQ.length}</div>
+                  <div class="text-muted fs-sm">Zadataka</div>
+                </div>
+                <div class="text-center" style="min-width:60px;">
+                  <div class="fw-bold text-success" style="font-size:1.4rem;">${easy}</div>
+                  <div class="text-muted fs-sm">Lako</div>
+                </div>
+                <div class="text-center" style="min-width:60px;">
+                  <div class="fw-bold text-warning" style="font-size:1.4rem;">${med}</div>
+                  <div class="text-muted fs-sm">Srednje</div>
+                </div>
+                <div class="text-center" style="min-width:60px;">
+                  <div class="fw-bold text-danger" style="font-size:1.4rem;">${hard}</div>
+                  <div class="text-muted fs-sm">Teško</div>
+                </div>
+                ${pct !== null ? `
+                <div class="text-center" style="min-width:80px;margin-left:auto;">
+                  <div class="fw-bold ${pctClass(pct)}" style="font-size:1.4rem;">${pct}%</div>
+                  <div class="text-muted fs-sm">Tvoja uspješnost</div>
+                </div>` : ''}
+              </div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;">
+            <!-- Teorija -->
+            <div>
+              <h3 class="mb-3">📖 Teorija</h3>
+              ${theoryHTML || '<p class="text-muted">Nema teorije.</p>'}
+            </div>
+            <!-- Bok traka -->
+            <div>
+              <!-- Ključni pojmovi -->
+              <div class="card mb-4">
+                <div class="card-header"><h4 style="margin:0;">🏷️ Ključni pojmovi</h4></div>
+                <div class="card-body">${conceptsHTML}</div>
+              </div>
+              <!-- Savjeti -->
+              ${tipsHTML ? `<div class="card mb-4">
+                <div class="card-header" style="background:#f0fdf4;border-bottom:1px solid #bbf7d0;"><h4 style="margin:0;color:var(--success);">✅ Savjeti za prolaz</h4></div>
+                <div class="card-body">${tipsHTML}</div>
+              </div>` : ''}
+              <!-- Greške -->
+              ${mistakesHTML ? `<div class="card">
+                <div class="card-header" style="background:#fef2f2;border-bottom:1px solid #fecaca;"><h4 style="margin:0;color:var(--danger);">⚠️ Česte greške</h4></div>
+                <div class="card-body">${mistakesHTML}</div>
+              </div>` : ''}
+            </div>
+          </div>
+        </section>`;
+      }).join('<hr class="divider">');
+
+      document.getElementById('chaptersContent').innerHTML = html;
+    }
+
+    init();
+  </script>
+</body>
+</html>

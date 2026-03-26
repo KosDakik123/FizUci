@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kviz – FizUči</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>MathJax={tex:{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]'],['$$','$$']]},startup:{typeset:false}};</script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+  <style>
+    /* ===== VIEWS ===== */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* ===== SETUP ===== */
+    .option-grid { display: grid; gap: .6rem; }
+    .option-grid-2 { grid-template-columns: 1fr 1fr; }
+    .setup-radio { display: none; }
+    .setup-label {
+      display: flex; align-items: center; gap: .6rem;
+      padding: .65rem .875rem;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: .9rem;
+      transition: border-color .15s, background .15s;
+    }
+    .setup-label:hover { border-color: var(--primary); background: var(--primary-light); }
+    .setup-radio:checked + .setup-label { border-color: var(--primary); background: var(--primary-light); font-weight: 600; }
+
+    /* ===== QUIZ HEADER ===== */
+    #quizHeader {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: .75rem 0;
+      position: sticky;
+      top: 60px;
+      z-index: 50;
+    }
+
+    /* ===== TIMER ===== */
+    .timer {
+      display: flex;
+      align-items: center;
+      gap: .35rem;
+      font-size: .85rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ===== ANSWER CARD states in reveal ===== */
+    .quiz-option.disabled { pointer-events: none; }
+
+    /* ===== RESULT REVIEW ===== */
+    .review-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: .875rem 1rem;
+      margin-bottom: .625rem;
+      border-left: 4px solid var(--border);
+    }
+    .review-item.correct { border-left-color: var(--success); }
+    .review-item.wrong { border-left-color: var(--danger); }
+  </style>
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+
+  <!-- Quiz Header (progress bar) – shown during quiz -->
+  <div id="quizHeader" style="display:none;" role="status" aria-live="polite">
+    <div class="container">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.5rem;">
+        <span class="quiz-progress-text" id="qProgressText">Pitanje 1 od 10</span>
+        <div style="display:flex;align-items:center;gap:.75rem;">
+          <div class="timer"><span>⏱</span><span id="timerDisplay">0:00</span></div>
+          <span class="quiz-score-badge" id="qScoreBadge">0/0</span>
+        </div>
+      </div>
+      <div class="progress">
+        <div class="progress-bar" id="qProgressBar" style="width:0%"></div>
+      </div>
+      <div class="q-dots mt-2" id="qDots"></div>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- ===== SETUP VIEW ===== -->
+    <div class="view active" id="viewSetup">
+      <div class="page-header" style="background:linear-gradient(135deg,#7c3aed,#2563eb);">
+        <div class="container">
+          <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="index.html">Početna</a></li><li>Kviz</li></ol></nav>
+          <h1>❓ Fizikalni kviz</h1>
+          <p>Odaberi poglavlje, težinu i broj pitanja</p>
+        </div>
+      </div>
+
+      <div class="container py-10">
+        <div style="display:grid;grid-template-columns:1fr 360px;gap:1.5rem;" id="setupGrid">
+
+          <div class="card">
+            <div class="card-header" style="background:var(--primary);color:white;">
+              <h3 style="margin:0;">⚙️ Postavke kviza</h3>
+            </div>
+            <div class="card-body">
+
+              <!-- Chapter -->
+              <div class="form-group">
+                <div class="form-label">📚 Poglavlje</div>
+                <div class="option-grid" id="chapterOptions">
+                  <input type="radio" name="chapter" id="ch_sve" value="sve" class="setup-radio" checked>
+                  <label for="ch_sve" class="setup-label">🗂️ <strong>Sva poglavlja</strong></label>
+                </div>
+              </div>
+
+              <!-- Difficulty -->
+              <div class="form-group">
+                <div class="form-label">⚡ Težina</div>
+                <div class="option-grid option-grid-2">
+                  <div>
+                    <input type="radio" name="diff" id="diff_sve" value="sve" class="setup-radio" checked>
+                    <label for="diff_sve" class="setup-label">🗂️ Sve</label>
+                  </div>
+                  <div>
+                    <input type="radio" name="diff" id="diff_lako" value="lako" class="setup-radio">
+                    <label for="diff_lako" class="setup-label" style="color:var(--success);">😊 Lako</label>
+                  </div>
+                  <div>
+                    <input type="radio" name="diff" id="diff_srednje" value="srednje" class="setup-radio">
+                    <label for="diff_srednje" class="setup-label" style="color:var(--warning);">😐 Srednje</label>
+                  </div>
+                  <div>
+                    <input type="radio" name="diff" id="diff_tesko" value="tesko" class="setup-radio">
+                    <label for="diff_tesko" class="setup-label" style="color:var(--danger);">😤 Teško</label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Count -->
+              <div class="form-group">
+                <div class="form-label">🔢 Broj pitanja: <strong id="countLabel">10</strong></div>
+                <input type="range" id="countSlider" min="5" max="20" step="5" value="10" style="width:100%;accent-color:var(--primary);"
+                  oninput="document.getElementById('countLabel').textContent=this.value">
+                <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--text-muted);">
+                  <span>5</span><span>10</span><span>15</span><span>20</span>
+                </div>
+              </div>
+
+              <button class="btn btn-primary btn-lg btn-block mt-4" id="startBtn" onclick="startQuiz()">
+                ▶️ Pokreni kviz
+              </button>
+              <p class="text-muted fs-sm text-center mt-3" id="availableCount"></p>
+            </div>
+          </div>
+
+          <!-- Info sidebar -->
+          <div>
+            <div class="card mb-4">
+              <div class="card-header" style="background:var(--info-light);border-color:#a5f3fc;">
+                <h4 style="margin:0;color:var(--info);">ℹ️ Kako funkcionira?</h4>
+              </div>
+              <div class="card-body">
+                <ul style="padding-left:1.25rem;font-size:.9rem;line-height:2;">
+                  <li>Pitanja iz stvarnih ispita mature</li>
+                  <li>Odmah vidite je li odgovor točan</li>
+                  <li>Za svaki zadatak možete tražiti hint</li>
+                  <li>Korak-po-korak rješenje za svako pitanje</li>
+                  <li>Rezultati se pamte u pregledniku</li>
+                </ul>
+              </div>
+            </div>
+            <div class="card" style="background:var(--warning-light);border-color:#fde68a;">
+              <div class="card-body">
+                <div style="font-size:1.3rem;margin-bottom:.5rem;">💡</div>
+                <p class="fs-sm" style="margin:0;"><strong>Savjet:</strong> Za prolaz počni s <em>Lakim zadacima</em> iz <em>Mehanike</em>. Koristit korak-po-korak opciju ako zapneš!</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== QUESTION VIEW ===== -->
+    <div class="view" id="viewQuestion">
+      <div class="container py-8">
+        <div style="max-width:680px;margin:0 auto;">
+
+          <div class="card" id="questionCard">
+            <div class="card-header">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;">
+                <div style="display:flex;gap:.5rem;flex-wrap:wrap;" id="qBadges"></div>
+                <span class="badge badge-gray" id="qChapterBadge"></span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div id="qText" style="font-size:1.05rem;line-height:1.7;margin-bottom:1.25rem;"></div>
+
+              <div id="qOptions" role="radiogroup" aria-label="Odaberi odgovor"></div>
+
+              <!-- Hint / photomat -->
+              <div class="hint-section" id="hintSection" style="display:none;">
+                <div class="d-flex align-center justify-between mb-2">
+                  <span class="fw-bold fs-sm text-muted">💡 Korak-po-korak rješenje</span>
+                  <span class="badge badge-warning" id="hintCounter">0/0 koraka</span>
+                </div>
+                <button class="hint-btn w-full" id="hintBtn" onclick="showNextHint()" aria-live="polite">
+                  💡 Pokaži korak 1
+                </button>
+                <div id="hintSteps" role="list"></div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-primary btn-lg btn-block" id="submitBtn" disabled onclick="submitAnswer()">
+                ✅ Potvrdi odgovor
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ANSWER VIEW ===== -->
+    <div class="view" id="viewAnswer">
+      <div class="container py-8">
+        <div style="max-width:680px;margin:0 auto;">
+
+          <!-- Result alert -->
+          <div id="answerAlert" class="alert mb-4" role="alert"></div>
+
+          <!-- Question + highlighted options -->
+          <div class="card mb-4">
+            <div class="card-header">
+              <div style="display:flex;gap:.5rem;flex-wrap:wrap;" id="ansBadges"></div>
+            </div>
+            <div class="card-body">
+              <div id="ansQText" style="font-size:1.05rem;line-height:1.7;margin-bottom:1.25rem;"></div>
+              <div id="ansOptions"></div>
+
+              <!-- Full solution -->
+              <div id="fullSolution" style="display:none;margin-top:1rem;border-top:1px solid var(--border);padding-top:1rem;">
+                <h4 class="mb-3">📖 Rješenje korak po korak</h4>
+                <div id="solutionSteps"></div>
+              </div>
+
+              <!-- Explanation -->
+              <div id="explanationBlock" style="display:none;" class="mt-4"></div>
+
+              <!-- Toggle solution button -->
+              <div id="solutionToggleArea" class="mt-4" style="display:none;">
+                <button class="btn btn-ghost btn-sm" onclick="toggleFullSolution()" id="solutionToggleBtn" style="color:var(--warning);">
+                  💡 Pokaži rješenje korak po korak
+                </button>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-primary btn-lg btn-block" id="nextBtn" onclick="nextQuestion()">
+                ➡️ Sljedeće pitanje
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== RESULTS VIEW ===== -->
+    <div class="view" id="viewResults">
+      <div class="container py-10">
+        <div style="max-width:680px;margin:0 auto;">
+
+          <div class="card text-center mb-6">
+            <div class="card-body" style="padding:2.5rem 1.5rem;">
+              <div id="resultEmoji" style="font-size:4rem;margin-bottom:.75rem;"></div>
+              <h2 id="resultTitle" class="mb-1"></h2>
+              <p class="text-muted mb-4">Završili ste kviz!</p>
+
+              <!-- Circle chart -->
+              <div class="d-flex justify-center mb-5">
+                <div style="position:relative;width:160px;height:160px;">
+                  <svg viewBox="0 0 120 120" width="160" height="160" aria-hidden="true">
+                    <circle cx="60" cy="60" r="50" fill="none" stroke="var(--border)" stroke-width="12"/>
+                    <circle cx="60" cy="60" r="50" fill="none" id="circleArc"
+                      stroke="var(--success)" stroke-width="12"
+                      stroke-linecap="round"
+                      transform="rotate(-90 60 60)"
+                      stroke-dasharray="0 314.16"/>
+                  </svg>
+                  <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;">
+                    <div id="resPct" style="font-size:2rem;font-weight:800;line-height:1;"></div>
+                    <div id="resScore" class="text-muted fs-sm"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.875rem;margin-bottom:1.75rem;">
+                <div class="stat-card">
+                  <div class="stat-value text-success" id="resCorrect">–</div>
+                  <div class="stat-label">Točno</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-value text-danger" id="resWrong">–</div>
+                  <div class="stat-label">Netočno</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-value text-primary" id="resTotal">–</div>
+                  <div class="stat-label">Ukupno</div>
+                </div>
+              </div>
+
+              <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
+                <button class="btn btn-primary btn-lg" onclick="restartQuiz()">🔁 Novi kviz</button>
+                <a href="napredak.html" class="btn btn-outline btn-lg">📊 Moj napredak</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review -->
+          <h3 class="mb-4">📋 Pregled odgovora</h3>
+          <div id="reviewList"></div>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+  <div id="footer-placeholder"></div>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('nav-placeholder').innerHTML = navHTML();
+    document.getElementById('footer-placeholder').innerHTML = footerHTML();
+
+    /* ===== STATE ===== */
+    let allQuestions = [];
+    let allChapters = [];
+    let quiz = { questions: [], index: 0, score: 0, answers: [] };
+    let hintsShown = 0;
+    let currentSteps = [];
+    let timerInterval = null;
+    let timerSeconds = 0;
+    let selectedAnswer = null;
+
+    /* ===== INIT ===== */
+    async function init() {
+      const data = await loadData();
+      allQuestions = data.questions;
+      allChapters = data.chapters;
+      buildChapterOptions();
+      updateAvailableCount();
+
+      // Auto-start if URL param
+      const params = new URLSearchParams(location.search);
+      const ch = params.get('chapter');
+      if (ch) {
+        const radio = document.querySelector(`input[name="chapter"][value="${ch}"]`);
+        if (radio) radio.checked = true;
+      }
+    }
+
+    function buildChapterOptions() {
+      const container = document.getElementById('chapterOptions');
+      const chapterHTML = allChapters.map(ch => {
+        const style = chapterStyle(ch.id);
+        return `<div>
+          <input type="radio" name="chapter" id="ch_${ch.id}" value="${ch.id}" class="setup-radio" onchange="updateAvailableCount()">
+          <label for="ch_${ch.id}" class="setup-label">${style.icon} ${ch.naziv}</label>
+        </div>`;
+      }).join('');
+      container.innerHTML = `
+        <div>
+          <input type="radio" name="chapter" id="ch_sve" value="sve" class="setup-radio" checked onchange="updateAvailableCount()">
+          <label for="ch_sve" class="setup-label">🗂️ <strong>Sva poglavlja</strong></label>
+        </div>
+        <div class="option-grid option-grid-2 mt-2">${chapterHTML}</div>`;
+    }
+
+    function updateAvailableCount() {
+      const ch = document.querySelector('input[name="chapter"]:checked')?.value || 'sve';
+      const diff = document.querySelector('input[name="diff"]:checked')?.value || 'sve';
+      const filtered = allQuestions
+        .filter(q => q.type === 'visestruki_izbor')
+        .filter(q => ch === 'sve' || q.chapter_id === ch)
+        .filter(q => diff === 'sve' || q.difficulty === diff);
+      document.getElementById('availableCount').textContent = `Dostupno ${filtered.length} pitanja`;
+    }
+
+    /* ===== START QUIZ ===== */
+    function startQuiz() {
+      const ch = document.querySelector('input[name="chapter"]:checked')?.value || 'sve';
+      const diff = document.querySelector('input[name="diff"]:checked')?.value || 'sve';
+      const count = parseInt(document.getElementById('countSlider').value);
+
+      let filtered = allQuestions
+        .filter(q => q.type === 'visestruki_izbor')
+        .filter(q => ch === 'sve' || q.chapter_id === ch)
+        .filter(q => diff === 'sve' || q.difficulty === diff);
+
+      if (filtered.length === 0) {
+        alert('Nema dostupnih pitanja za odabrane postavke!');
+        return;
+      }
+
+      // Shuffle
+      filtered = filtered.sort(() => Math.random() - .5);
+      const selected = filtered.slice(0, Math.min(count, filtered.length));
+
+      quiz = { questions: selected, index: 0, score: 0, answers: [] };
+      showView('viewQuestion');
+      document.getElementById('quizHeader').style.display = 'block';
+      startTimer();
+      renderQuestion();
+    }
+
+    /* ===== TIMER ===== */
+    function startTimer() {
+      timerSeconds = 0;
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        timerSeconds++;
+        const m = Math.floor(timerSeconds / 60);
+        const s = String(timerSeconds % 60).padStart(2, '0');
+        document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+      }, 1000);
+    }
+
+    /* ===== RENDER QUESTION ===== */
+    function renderQuestion() {
+      const q = quiz.questions[quiz.index];
+      const total = quiz.questions.length;
+      const current = quiz.index + 1;
+      selectedAnswer = null;
+      hintsShown = 0;
+      currentSteps = q.solution_steps || [];
+
+      // Header
+      document.getElementById('qProgressText').textContent = `Pitanje ${current} od ${total}`;
+      document.getElementById('qScoreBadge').textContent = `${quiz.score}/${quiz.index}`;
+      document.getElementById('qProgressBar').style.width = `${(quiz.index / total) * 100}%`;
+
+      // Dots
+      const dots = quiz.questions.map((_, i) => {
+        let cls = 'q-dot';
+        if (i < quiz.index) cls += quiz.answers[i]?.is_correct ? ' answered' : ' answered-wrong';
+        else if (i === quiz.index) cls += ' current';
+        return `<div class="${cls}" title="Pitanje ${i+1}"></div>`;
+      }).join('');
+      document.getElementById('qDots').innerHTML = dots;
+
+      // Chapter name
+      const chapter = allChapters.find(c => c.id === q.chapter_id);
+
+      // Badges
+      document.getElementById('qBadges').innerHTML = `
+        <span class="badge ${diffClass(q.difficulty)}">${diffLabel(q.difficulty)}</span>
+        <span class="badge badge-gray">${q.exam_year.replace('_', '/')}</span>`;
+      document.getElementById('qChapterBadge').textContent = chapter?.naziv || '';
+
+      // Question text
+      document.getElementById('qText').innerHTML = q.text;
+
+      // Options
+      const optHTML = Object.entries(q.options).map(([k, v]) => `
+        <label class="quiz-option" for="opt_${k}" onclick="selectOption('${k}')">
+          <input type="radio" name="quizOpt" id="opt_${k}" value="${k}" class="d-none">
+          <div class="quiz-option-inner mb-2">
+            <div class="quiz-option-letter">${k}</div>
+            <div style="flex:1;">${v}</div>
+          </div>
+        </label>`).join('');
+      document.getElementById('qOptions').innerHTML = optHTML;
+
+      // Hints
+      document.getElementById('hintSteps').innerHTML = '';
+      if (currentSteps.length > 0) {
+        document.getElementById('hintSection').style.display = 'block';
+        document.getElementById('hintBtn').textContent = `💡 Pokaži korak 1`;
+        document.getElementById('hintBtn').disabled = false;
+        document.getElementById('hintCounter').textContent = `0/${currentSteps.length} koraka`;
+      } else {
+        document.getElementById('hintSection').style.display = 'none';
+      }
+
+      // Submit button
+      document.getElementById('submitBtn').disabled = true;
+
+      // MathJax
+      typesetElement('questionCard');
+
+      // Keyboard shortcuts
+      document.onkeydown = keyHandler;
+    }
+
+    /* ===== SELECT OPTION ===== */
+    function selectOption(key) {
+      selectedAnswer = key;
+      document.querySelectorAll('.quiz-option').forEach(el => el.classList.remove('selected'));
+      document.querySelector(`#opt_${key}`)?.closest('.quiz-option')?.classList.add('selected');
+      document.getElementById('submitBtn').disabled = false;
+    }
+
+    /* ===== KEYBOARD ===== */
+    function keyHandler(e) {
+      const k = e.key.toUpperCase();
+      if (['A','B','C','D'].includes(k)) selectOption(k);
+      if (e.key === 'Enter' && !document.getElementById('submitBtn').disabled) submitAnswer();
+    }
+
+    /* ===== SUBMIT ANSWER ===== */
+    function submitAnswer() {
+      if (!selectedAnswer) return;
+      const q = quiz.questions[quiz.index];
+      const isCorrect = selectedAnswer.toUpperCase() === q.correct_answer.toUpperCase();
+
+      if (isCorrect) quiz.score++;
+      quiz.answers.push({ question_id: q.id, user_answer: selectedAnswer, correct_answer: q.correct_answer, is_correct: isCorrect });
+
+      Progress.add({ question_id: q.id, chapter_id: q.chapter_id, difficulty: q.difficulty, correct: isCorrect });
+
+      clearInterval(timerInterval);
+      showAnswerView(q, isCorrect);
+    }
+
+    /* ===== SHOW ANSWER ===== */
+    function showAnswerView(q, isCorrect) {
+      showView('viewAnswer');
+
+      // Alert
+      const alert = document.getElementById('answerAlert');
+      if (isCorrect) {
+        alert.className = 'alert alert-success mb-4';
+        alert.innerHTML = `<span class="alert-icon">✅</span><div><strong>Točno!</strong> Odlično, nastavi ovako.</div>`;
+      } else {
+        alert.className = 'alert alert-danger mb-4';
+        alert.innerHTML = `<span class="alert-icon">❌</span><div><strong>Netočno.</strong> Točan odgovor je <strong>${q.correct_answer}: ${q.options[q.correct_answer]}</strong></div>`;
+      }
+
+      // Question text
+      document.getElementById('ansQText').innerHTML = q.text;
+      document.getElementById('ansBadges').innerHTML = `
+        <span class="badge ${diffClass(q.difficulty)}">${diffLabel(q.difficulty)}</span>
+        <span class="badge badge-gray">${q.exam_year.replace('_', '/')}</span>`;
+
+      // Options highlighted
+      const optHTML = Object.entries(q.options).map(([k, v]) => {
+        let cls = 'quiz-option disabled';
+        let icon = '';
+        if (k === q.correct_answer) { cls += ' correct'; icon = '<span style="margin-left:auto;color:var(--success);">✅</span>'; }
+        else if (k === selectedAnswer && !isCorrect) { cls += ' wrong'; icon = '<span style="margin-left:auto;color:var(--danger);">❌</span>'; }
+        return `<div class="${cls}">
+          <div class="quiz-option-inner mb-2">
+            <div class="quiz-option-letter">${k}</div>
+            <div style="flex:1;">${v}</div>
+            ${icon}
+          </div>
+        </div>`;
+      }).join('');
+      document.getElementById('ansOptions').innerHTML = optHTML;
+
+      // Explanation
+      const expBlock = document.getElementById('explanationBlock');
+      if (q.explanation) {
+        expBlock.style.display = 'block';
+        expBlock.innerHTML = `<div class="hint-step"><div class="hint-step-header"><span style="font-size:1.1rem;">💬</span><strong>Objašnjenje</strong></div><div class="hint-step-explanation">${q.explanation}</div></div>`;
+      } else {
+        expBlock.style.display = 'none';
+      }
+
+      // Solution steps
+      const steps = q.solution_steps || [];
+      const solutionArea = document.getElementById('solutionToggleArea');
+      const fullSol = document.getElementById('fullSolution');
+      fullSol.style.display = 'none';
+      document.getElementById('solutionToggleBtn').textContent = '💡 Pokaži rješenje korak po korak';
+
+      if (steps.length > 0) {
+        solutionArea.style.display = 'block';
+        document.getElementById('solutionSteps').innerHTML = steps.map(s => `
+          <div class="hint-step" role="listitem">
+            <div class="hint-step-header">
+              <div class="hint-step-num">${s.korak}</div>
+              <div class="hint-step-formula">\\(${s.formula}\\)</div>
+            </div>
+            <div class="hint-step-explanation">${s.objasnjenje}</div>
+          </div>`).join('');
+      } else {
+        solutionArea.style.display = 'none';
+      }
+
+      // Next button label
+      const isLast = quiz.index + 1 >= quiz.questions.length;
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.textContent = isLast ? '🏁 Vidi rezultate' : '➡️ Sljedeće pitanje';
+
+      typesetElement('viewAnswer');
+      document.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') nextQuestion(); };
+    }
+
+    function toggleFullSolution() {
+      const el = document.getElementById('fullSolution');
+      const btn = document.getElementById('solutionToggleBtn');
+      const open = el.style.display === 'none' || el.style.display === '';
+      el.style.display = open ? 'block' : 'none';
+      btn.textContent = open ? '🔼 Sakrij rješenje' : '💡 Pokaži rješenje korak po korak';
+      if (open) typesetElement('fullSolution');
+    }
+
+    /* ===== NEXT QUESTION ===== */
+    function nextQuestion() {
+      quiz.index++;
+      if (quiz.index >= quiz.questions.length) {
+        showResults();
+      } else {
+        showView('viewQuestion');
+        startTimer();
+        renderQuestion();
+      }
+    }
+
+    /* ===== SHOW HINTS (photomat) ===== */
+    function showNextHint() {
+      if (hintsShown >= currentSteps.length) return;
+      const step = currentSteps[hintsShown];
+      hintsShown++;
+
+      const el = document.createElement('div');
+      el.className = 'hint-step';
+      el.setAttribute('role', 'listitem');
+      el.innerHTML = `
+        <div class="hint-step-header">
+          <div class="hint-step-num">${step.korak}</div>
+          <div class="hint-step-formula">\\(${step.formula}\\)</div>
+        </div>
+        <div class="hint-step-explanation">${step.objasnjenje}</div>`;
+      document.getElementById('hintSteps').appendChild(el);
+
+      document.getElementById('hintCounter').textContent = `${hintsShown}/${currentSteps.length} koraka`;
+
+      if (hintsShown < currentSteps.length) {
+        document.getElementById('hintBtn').textContent = `💡 Pokaži korak ${hintsShown + 1}`;
+      } else {
+        document.getElementById('hintBtn').textContent = '✓ Svi koraci prikazani';
+        document.getElementById('hintBtn').disabled = true;
+      }
+
+      if (window.MathJax) MathJax.typesetPromise([el]);
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    /* ===== RESULTS ===== */
+    function showResults() {
+      const total = quiz.questions.length;
+      const score = quiz.score;
+      const pct = total > 0 ? Math.round(score / total * 100) : 0;
+
+      Progress.addSession({ total, correct: score, pct });
+
+      showView('viewResults');
+      document.getElementById('quizHeader').style.display = 'none';
+      document.onkeydown = null;
+
+      // Emoji and title
+      let emoji, title;
+      if (pct >= 90) { emoji = '🏆'; title = 'Izvrsno!'; }
+      else if (pct >= 70) { emoji = '🌟'; title = 'Odlično!'; }
+      else if (pct >= 50) { emoji = '👍'; title = 'Dobro!'; }
+      else { emoji = '📚'; title = 'Ima prostora za napredak'; }
+
+      document.getElementById('resultEmoji').textContent = emoji;
+      document.getElementById('resultTitle').textContent = title;
+      document.getElementById('resPct').textContent = pct + '%';
+      document.getElementById('resScore').textContent = `${score}/${total}`;
+      document.getElementById('resCorrect').textContent = score;
+      document.getElementById('resWrong').textContent = total - score;
+      document.getElementById('resTotal').textContent = total;
+
+      // Circle arc
+      const arc = document.getElementById('circleArc');
+      const circumference = 314.16;
+      const filled = Math.round(pct / 100 * circumference * 10) / 10;
+      arc.setAttribute('stroke-dasharray', `${filled} ${circumference}`);
+      arc.setAttribute('stroke', pct >= 70 ? 'var(--success)' : pct >= 50 ? 'var(--warning)' : 'var(--danger)');
+
+      // Review list
+      const reviewHTML = quiz.answers.map((ans, i) => {
+        const q = quiz.questions[i];
+        const cls = ans.is_correct ? 'correct' : 'wrong';
+        const icon = ans.is_correct ? '✅' : '❌';
+        return `
+        <div class="review-item ${cls}">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem;margin-bottom:.4rem;">
+            <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+              <span>${icon}</span>
+              <span class="badge ${diffClass(q.difficulty)}">${diffLabel(q.difficulty)}</span>
+            </div>
+            ${!ans.is_correct ? `<span class="fs-sm text-danger fw-bold">Točan: ${ans.correct_answer}</span>` : ''}
+          </div>
+          <p class="fs-sm text-secondary" style="margin:0;">${q.text.slice(0, 180)}${q.text.length > 180 ? '…' : ''}</p>
+        </div>`;
+      }).join('');
+      document.getElementById('reviewList').innerHTML = reviewHTML;
+    }
+
+    /* ===== RESTART ===== */
+    function restartQuiz() {
+      showView('viewSetup');
+      document.getElementById('quizHeader').style.display = 'none';
+      document.onkeydown = null;
+      clearInterval(timerInterval);
+      quiz = { questions: [], index: 0, score: 0, answers: [] };
+    }
+
+    /* ===== UTILITIES ===== */
+    function showView(id) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function typesetElement(id) {
+      if (window.MathJax?.typesetPromise) {
+        MathJax.typesetPromise([document.getElementById(id)]);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

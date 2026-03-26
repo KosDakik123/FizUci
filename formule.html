@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formule – FizUči</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>MathJax={tex:{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]'],['$$','$$']]}};</script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+  <style>
+    .oznake-table { width:100%; font-size:.83rem; }
+    .oznake-table td { padding:.25rem .5rem; border-bottom:1px solid var(--border); }
+    .oznake-table tr:last-child td { border-bottom:none; }
+    .oznake-table td:first-child { font-weight:700; color:var(--primary); width:60px; }
+    .chapter-tab { padding:.4rem .9rem; border-radius:var(--radius-full); font-size:.85rem; font-weight:600; cursor:pointer; border:2px solid transparent; transition:all .15s; background:var(--bg); color:var(--text-secondary); }
+    .chapter-tab:hover { border-color:var(--primary); color:var(--primary); }
+    .chapter-tab.active { background:var(--primary); color:white; border-color:var(--primary); }
+  </style>
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+  <main id="main">
+
+    <div class="page-header" style="background:linear-gradient(135deg,#059669,#0891b2);">
+      <div class="container">
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="index.html">Početna</a></li><li>Formule</li></ol></nav>
+        <h1>🧮 Formule fizike</h1>
+        <p>Sve važne formule s oznakama, objašnjenjima i primjerima</p>
+      </div>
+    </div>
+
+    <!-- Chapter filter tabs -->
+    <div style="background:var(--surface);border-bottom:1px solid var(--border);padding:.75rem 0;position:sticky;top:60px;z-index:40;overflow-x:auto;">
+      <div class="container" style="display:flex;gap:.5rem;white-space:nowrap;" id="filterTabs">
+        <button class="chapter-tab active" data-ch="sve" onclick="filterChapter('sve', this)">Sva poglavlja</button>
+      </div>
+    </div>
+
+    <div class="container py-10" id="formulaeContent">
+      <div class="loading"><div class="spinner"></div> Učitavanje formula…</div>
+    </div>
+
+  </main>
+  <div id="footer-placeholder"></div>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('nav-placeholder').innerHTML = navHTML();
+    document.getElementById('footer-placeholder').innerHTML = footerHTML();
+
+    let allFormulas = [];
+
+    async function init() {
+      const { formulas } = await loadData();
+      allFormulas = formulas;
+      renderTabs(formulas);
+      renderAll(formulas);
+    }
+
+    function renderTabs(formulas) {
+      const tabs = document.getElementById('filterTabs');
+      const extra = formulas.map(f => {
+        const style = chapterStyle(f.chapter_id);
+        return `<button class="chapter-tab" data-ch="${f.chapter_id}" onclick="filterChapter('${f.chapter_id}', this)">${style.icon} ${f.chapter_naziv}</button>`;
+      }).join('');
+      tabs.innerHTML = `<button class="chapter-tab active" data-ch="sve" onclick="filterChapter('sve', this)">Sva poglavlja</button>` + extra;
+    }
+
+    function filterChapter(id, btn) {
+      document.querySelectorAll('.chapter-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      const filtered = id === 'sve' ? allFormulas : allFormulas.filter(f => f.chapter_id === id);
+      renderAll(filtered);
+    }
+
+    function renderAll(formulas) {
+      const html = formulas.map(f => {
+        const style = chapterStyle(f.chapter_id);
+        const formulasHTML = (f.formule || []).map(fm => {
+          const oznakaRows = Object.entries(fm.oznake || {}).map(([k,v]) =>
+            `<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+          return `
+          <div class="formula-card mb-4">
+            <div class="d-flex justify-between align-center mb-2 flex-wrap gap-2">
+              <h4 style="margin:0;">${fm.naziv}</h4>
+            </div>
+            <div class="formula-display">
+              \\(${fm.formula}\\)
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.75rem;">
+              ${oznakaRows ? `<div>
+                <div class="fw-bold fs-sm text-muted mb-1">Oznake</div>
+                <table class="oznake-table"><tbody>${oznakaRows}</tbody></table>
+              </div>` : ''}
+              <div>
+                ${fm.kada_koristiti ? `<div class="fw-bold fs-sm text-muted mb-1">Kada koristiti</div>
+                <p class="fs-sm text-secondary" style="margin-bottom:.5rem;">${fm.kada_koristiti}</p>` : ''}
+                ${fm.primjer ? `<div class="fw-bold fs-sm text-muted mb-1">Primjer</div>
+                <p class="fs-sm" style="background:var(--bg);padding:.5rem;border-radius:var(--radius-sm);margin:0;">${fm.primjer}</p>` : ''}
+              </div>
+            </div>
+          </div>`;
+        }).join('');
+
+        return `
+        <section class="mb-10" aria-labelledby="ftitle-${f.chapter_id}">
+          <div class="d-flex align-center gap-3 mb-5">
+            <div style="width:44px;height:44px;border-radius:var(--radius);background:${style.bg};display:flex;align-items:center;justify-content:center;font-size:1.4rem;">${style.icon}</div>
+            <h2 id="ftitle-${f.chapter_id}" style="margin:0;">${f.chapter_naziv}</h2>
+          </div>
+          ${formulasHTML}
+        </section>`;
+      }).join('<hr class="divider">');
+
+      document.getElementById('formulaeContent').innerHTML = html || '<div class="empty-state"><span class="empty-state-icon">🧮</span>Nema formula.</div>';
+      if (window.MathJax) MathJax.typesetPromise([document.getElementById('formulaeContent')]);
+    }
+
+    init();
+  </script>
+</body>
+</html>

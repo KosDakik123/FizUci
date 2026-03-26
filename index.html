@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FizUči – Priprema za državnu maturu iz fizike</title>
+  <meta name="description" content="Besplatna priprema za državnu maturu iz fizike. Kvizovi, formule, objašnjenja i praćenje napretka.">
+  <link rel="stylesheet" href="css/style.css">
+  <script>MathJax={tex:{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]'],['$$','$$']]}};</script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <h1 class="hero-title" id="hero-title">Pripremite se za maturu iz fizike 🚀</h1>
+        <p class="hero-subtitle">Zadaci iz stvarnih ispita, formule, korak-po-korak rješenja i praćenje napretka – sve na jednom mjestu.</p>
+        <div style="display:flex;gap:.75rem;flex-wrap:wrap;">
+          <a href="kviz.html" class="btn btn-lg" style="background:white;color:var(--primary-dark);border-color:white;font-weight:800;">❓ Pokreni kviz</a>
+          <a href="poglavlja.html" class="btn btn-lg btn-outline" style="border-color:rgba(255,255,255,.6);color:white;">📚 Pregledaj poglavlja</a>
+        </div>
+        <div class="hero-stats" id="heroStats">
+          <div>
+            <div class="hero-stat-val" id="statAnswered">–</div>
+            <div class="hero-stat-label">Odgovorenih pitanja</div>
+          </div>
+          <div>
+            <div class="hero-stat-val" id="statPct">–</div>
+            <div class="hero-stat-label">Uspješnost</div>
+          </div>
+          <div>
+            <div class="hero-stat-val" id="statQuestions">–</div>
+            <div class="hero-stat-label">Zadataka u bazi</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK ACCESS -->
+    <section class="py-12" aria-label="Brzi pristup">
+      <div class="container">
+        <h2 class="mb-6">Gdje krenuti?</h2>
+        <div class="grid grid-4">
+          <a href="kviz.html" class="chapter-card" style="border-top:4px solid var(--primary);">
+            <div class="chapter-card-icon" style="background:#dbeafe;">❓</div>
+            <div class="chapter-card-title">Kviz</div>
+            <div class="chapter-card-desc">Testiraj znanje pitanjima iz stvarnih ispita. Odaberi poglavlje i težinu.</div>
+          </a>
+          <a href="formule.html" class="chapter-card" style="border-top:4px solid var(--success);">
+            <div class="chapter-card-icon" style="background:#dcfce7;">🧮</div>
+            <div class="chapter-card-title">Formule</div>
+            <div class="chapter-card-desc">Sve važne formule na jednom mjestu s objašnjenjima i primjerima.</div>
+          </a>
+          <a href="minimum.html" class="chapter-card" style="border-top:4px solid var(--warning);">
+            <div class="chapter-card-icon" style="background:#fef3c7;">✅</div>
+            <div class="chapter-card-title">Minimum za trojku</div>
+            <div class="chapter-card-desc">Najvažniji zadaci za prolaz. Idealno ako imaš malo vremena.</div>
+          </a>
+          <a href="napredak.html" class="chapter-card" style="border-top:4px solid var(--purple);">
+            <div class="chapter-card-icon" style="background:#ede9fe;">📊</div>
+            <div class="chapter-card-title">Napredak</div>
+            <div class="chapter-card-desc">Prati svoje rezultate i vidi gdje treba više vježbati.</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTERS OVERVIEW -->
+    <section class="py-6" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);" aria-label="Poglavlja">
+      <div class="container">
+        <div class="d-flex align-center justify-between mb-6" style="flex-wrap:wrap;gap:.75rem;">
+          <h2>Poglavlja</h2>
+          <a href="poglavlja.html" class="btn btn-outline btn-sm">Sva poglavlja →</a>
+        </div>
+        <div class="grid grid-3" id="chaptersGrid">
+          <div class="loading"><div class="spinner"></div> Učitavanje…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIPS -->
+    <section class="py-12" aria-label="Savjeti za maturu">
+      <div class="container">
+        <h2 class="mb-6">Savjeti za prolaz mature 💡</h2>
+        <div class="grid grid-3">
+          <div class="card">
+            <div class="card-body">
+              <div style="font-size:2rem;margin-bottom:.75rem;">📅</div>
+              <h3 class="mb-2">Planiraj učenje</h3>
+              <p class="text-muted fs-sm">Počni s Mehanikom jer je najzastupljenija na ispitu. Zatim Elektricitet i Termodinamiku.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <div style="font-size:2rem;margin-bottom:.75rem;">🔁</div>
+              <h3 class="mb-2">Vježbaj svaki dan</h3>
+              <p class="text-muted fs-sm">10-15 minuta dnevnog kviza učinkovitije je od dugog učenja jednom tjedno.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <div style="font-size:2rem;margin-bottom:.75rem;">💡</div>
+              <h3 class="mb-2">Koristi korak-po-korak</h3>
+              <p class="text-muted fs-sm">Za svaki zadatak koji ne znaš riješiti, pritisni "Pokaži hint" i prati rješenje korak po korak.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <div id="footer-placeholder"></div>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('nav-placeholder').innerHTML = navHTML();
+    document.getElementById('footer-placeholder').innerHTML = footerHTML();
+
+    async function init() {
+      const stats = Progress.getStats();
+      document.getElementById('statAnswered').textContent = stats.total;
+      document.getElementById('statPct').textContent = stats.total > 0 ? stats.pct + '%' : '–';
+
+      try {
+        const { questions, chapters } = await loadData();
+        document.getElementById('statQuestions').textContent = questions.length;
+        renderChapters(chapters, questions);
+      } catch (e) {
+        document.getElementById('chaptersGrid').innerHTML = '<p class="text-muted">Greška pri učitavanju podataka.</p>';
+      }
+    }
+
+    function renderChapters(chapters, questions) {
+      const byChapter = Progress.getByChapter();
+      const html = chapters.map(ch => {
+        const style = chapterStyle(ch.id);
+        const total = questions.filter(q => q.chapter_id === ch.id).length;
+        const prog = byChapter[ch.id];
+        const pct = prog && prog.total > 0 ? Math.round(prog.correct / prog.total * 100) : null;
+        return `
+        <a href="poglavlja.html#${ch.id}" class="chapter-card">
+          <div class="chapter-card-icon" style="background:${style.bg};">${style.icon}</div>
+          <div class="chapter-card-title">${ch.naziv}</div>
+          <div class="chapter-card-desc mb-3">${ch.opis}</div>
+          <div class="d-flex align-center justify-between">
+            <span class="badge badge-gray">${total} zadataka</span>
+            ${pct !== null ? `<span class="badge ${pct >= 70 ? 'badge-success' : pct >= 50 ? 'badge-warning' : 'badge-danger'}">${pct}%</span>` : ''}
+          </div>
+        </a>`;
+      }).join('');
+      document.getElementById('chaptersGrid').innerHTML = html;
+    }
+
+    init();
+  </script>
+</body>
+</html>
